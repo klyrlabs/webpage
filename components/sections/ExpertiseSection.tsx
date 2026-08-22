@@ -24,7 +24,7 @@ const expertise = [
     },
     {
         icon: Workflow,
-        title: "ServiceNow Excellence",
+        title: "ServiceNow Specialists",
         description:
             "Implementations, customizations, migrations, and AI-powered workflows.",
     },
