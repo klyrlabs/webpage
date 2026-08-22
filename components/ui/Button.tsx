@@ -4,25 +4,30 @@ import { ArrowRight } from "lucide-react";
 type ButtonProps = {
     href?: string;
     children: React.ReactNode;
+    variant?: "primary" | "secondary";
 };
 
-export default function Button({ href, children }: ButtonProps) {
-    const className = `
-inline-flex
-items-center
-gap-2
-rounded-lg
-bg-[#6c47c6]
-px-5
-py-[11px]
-text-[13.5px]
-font-medium
-text-white
-transition-all
-duration-150
-hover:brightness-110
-active:scale-[0.98]
-`;
+export default function Button({
+    href,
+    children,
+    variant = "primary",
+}: ButtonProps) {
+    const className = `inline-flex
+        items-center
+        gap-2
+        rounded-lg
+        px-5
+        py-[11px]
+        text-[13.5px]
+        font-medium
+        transition-all
+        duration-150
+        active:scale-[0.98]
+        ${
+            variant === "secondary"
+                ? "border border-zinc-700 bg-zinc-900/50 text-zinc-200 hover:bg-zinc-800"
+                : "bg-[#6c47c6] text-white hover:brightness-110"
+        }`;
 
     if (href) {
         return (
