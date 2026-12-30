@@ -6,7 +6,7 @@ export default function HeroSection() {
     return (
         <section className="py-8 lg:py-20">
             <Container>
-                <div className="hero-panel relative overflow-hidden rounded-[24px] px-8 py-16 backdrop-blur-2xl backdrop-saturate-[160%] lg:px-16 lg:py-20">
+                <div className="hero-panel relative overflow-hidden rounded-[24px] px-8 py-16 lg:px-16 lg:py-20">
                     <div className="hero-art-wrap absolute inset-0 overflow-hidden rounded-[24px]" aria-hidden="true">
                         <Image
                             src="/klyr-1-wave.png"

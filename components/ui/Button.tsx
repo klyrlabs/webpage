@@ -18,7 +18,7 @@ export default function Button({
     const className = `inline-flex
         items-center
         gap-2
-        rounded-lg
+        rounded-full
         px-5
         py-[11px]
         text-[13.5px]

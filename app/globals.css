@@ -85,13 +85,14 @@ button {
     color: var(--muted);
 }
 
-/* Hero */
+/* Hero: remove the card surface while retaining the wave artwork */
 .hero-panel {
-    border: 1px solid var(--border);
-    background: var(--surface);
+    border: 0;
+    background: transparent;
     box-shadow: none;
 }
 
+/* Wave artwork */
 .hero-glow {
     background: radial-gradient(
         circle,
@@ -214,6 +215,11 @@ button {
 }
 
 /* Buttons */
+.button-primary,
+.button-secondary {
+    border-radius: 9999px;
+}
+
 .button-primary {
     border: 1px solid var(--brand);
     background: var(--brand);
@@ -272,7 +278,6 @@ button {
         animation-iteration-count: 1 !important;
     }
 }
-
 
 /* Top announcement strip: pastel tones drawn from the KLYR wave artwork */
 .announcement-bar {
