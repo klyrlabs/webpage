@@ -1,43 +1,38 @@
-"use client";
 import Container from "./Container";
 import Logo from "../ui/Logo";
 
 const links = [
     {
         label: "Capabilities",
-        href: "#capabilities",
+        href: "/#capabilities",
     },
     {
-        label: "Solutions",
-        href: "#solutions",
+        label: "Methodology",
+        href: "/#methodology",
     },
     {
-        label: "Research",
-        href: "#research",
-    },
-    {
-        label: "About",
-        href: "#about",
+        label: "Laboratory",
+        href: "/lab",
     },
     {
         label: "Contact",
-        href: "#contact",
+        href: "/#contact",
     },
 ];
 
 export default function Navbar() {
     return (
-        <header className="sticky top-0 z-50 border-b border-white/5 bg-[#070B12]/70 backdrop-blur-2xl">
+        <header id="top" className="site-header sticky top-0 z-50">
             <Container>
-                <div className="flex h-20 items-center justify-between">
+                <div className="flex h-[72px] items-center justify-between">
                     <Logo />
 
-                    <nav className="hidden items-center gap-10 lg:flex">
+                    <nav className="hidden items-center gap-10 lg:flex" aria-label="Main navigation">
                         {links.map((item) => (
                             <a
                                 key={item.label}
                                 href={item.href}
-                                className="text-sm text-zinc-400 transition hover:text-white"
+                                className="site-nav-link text-sm transition"
                             >
                                 {item.label}
                             </a>

@@ -11,21 +11,25 @@ export default function SectionHeader({
     description,
     align = "left",
 }: SectionHeaderProps) {
-    const alignment = align === "center" ? "mx-auto text-center" : "text-left";
+    const alignment = align === "center" ? "text-center" : "text-left";
+    const contentAlignment = align === "center" ? "mx-auto" : "";
 
     return (
-        <div className={`mb-14 max-w-3xl ${alignment}`}>
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-violet-400">
-                {eyebrow}
-            </p>
+        <div className={`mb-14 w-full ${alignment}`}>
+            <div className="section-eyebrow-row">
+                <span className="section-eyebrow-pill">{eyebrow}</span>
+                <span className="section-eyebrow-divider" aria-hidden="true" />
+            </div>
 
-            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white md:text-4xl">
-                {title}
-            </h2>
+            <div className={`max-w-3xl ${contentAlignment}`}>
+                <h2 className="text-3xl font-semibold tracking-[-0.03em] text-[var(--foreground)] md:text-4xl">
+                    {title}
+                </h2>
 
-            <p className="mt-5 text-base leading-7 text-zinc-400 md:text-lg">
-                {description}
-            </p>
+                <p className="mt-5 text-base leading-7 text-[var(--muted)] md:text-lg">
+                    {description}
+                </p>
+            </div>
         </div>
     );
 }
