@@ -3,7 +3,6 @@ import SectionHeader from "./SectionHeader";
 import { SearchCheck, Workflow, ShieldCheck, type LucideIcon } from "lucide-react";
 
 type DeliveryStage = {
-    number: string;
     phase: string;
     title: string;
     description: string;
@@ -13,7 +12,6 @@ type DeliveryStage = {
 
 const stages: DeliveryStage[] = [
     {
-        number: "01",
         phase: "ARCHITECTURAL AUDIT",
         title: "Platform & AI Readiness",
         description:
@@ -22,7 +20,6 @@ const stages: DeliveryStage[] = [
         icon: SearchCheck,
     },
     {
-        number: "02",
         phase: "HIGH-VELOCITY POC",
         title: "Production-Grade Pilot",
         description:
@@ -31,7 +28,6 @@ const stages: DeliveryStage[] = [
         icon: Workflow,
     },
     {
-        number: "03",
         phase: "ENTERPRISE SCALE & GOVERNANCE",
         title: "Hardening & Handover",
         description:
@@ -61,10 +57,10 @@ export default function MethodologySection() {
                         const Icon = stage.icon;
 
                         return (
-                            <article className="methodology-stage" key={stage.number}>
+                            <article className="methodology-stage" key={stage.phase}>
                                 <div className="methodology-stage-head">
                                     <span className="methodology-stage-label">
-                                        {stage.number} / {stage.phase}
+                                        {stage.phase}
                                     </span>
                                     <Icon className="methodology-stage-icon" size={20} strokeWidth={1.7} />
                                 </div>
