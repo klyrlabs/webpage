@@ -490,7 +490,7 @@ button {
     white-space: nowrap;
 }
 
-/* Four What We Do cards — short, white, icon-led and static. */
+/* Four What We Do cards — icon, title, clear description and compact footer. */
 .capability-work-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -501,12 +501,12 @@ button {
 .capability-work-card {
     display: flex;
     min-width: 0;
-    min-height: 205px;
+    min-height: 220px;
     flex-direction: column;
     justify-content: space-between;
     border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 21px;
+    border-radius: 17px;
+    padding: 22px;
     background: #ffffff;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
@@ -516,55 +516,58 @@ button {
 }
 
 .capability-work-icon {
+    position: relative;
     display: flex;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     align-items: center;
     justify-content: center;
-    margin-bottom: 18px;
+    margin-bottom: 17px;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: 11px;
+    isolation: isolate;
 }
 
-.capability-work-icon--indigo {
+.capability-work-icon--automation {
     border-color: #e0e7ff;
     background: #eef2ff;
     color: #4f46e5;
 }
-.capability-work-icon--sky {
+.capability-work-icon--chat {
     border-color: #e0f2fe;
     background: #f0f9ff;
     color: #0284c7;
 }
-.capability-work-icon--teal {
+.capability-work-icon--voice {
     border-color: #ccfbf1;
     background: #f0fdfa;
     color: #0d9488;
 }
-.capability-work-icon--slate {
+.capability-work-icon--modernization {
     border-color: #e2e8f0;
     background: #f1f5f9;
     color: #334155;
 }
 
 .capability-work-card h3 {
-    margin: 0 0 7px;
+    margin: 0 0 8px;
     color: #0f172a;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     line-height: 1.28;
 }
 
 .capability-work-card p {
     margin: 0;
     color: #64748b;
-    font-size: 13px;
-    line-height: 1.55;
+    font-size: 14px;
+    line-height: 1.58;
 }
 
 .capability-work-footer {
     display: flex;
+    min-height: 38px;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
@@ -574,9 +577,47 @@ button {
 }
 
 .capability-work-footer > span:first-child {
-    color: #94a3b8;
-    font-size: 10px;
+    color: #7b8798;
+    font-size: 12px;
     font-weight: 550;
+}
+
+/* Small icon motions only; the cards and their layout remain still. */
+.capability-work-icon--automation svg {
+    animation: capability-icon-flow 3.2s ease-in-out infinite;
+    stroke-dasharray: 34;
+}
+
+.capability-work-icon--chat svg {
+    animation: capability-icon-chat 3.6s ease-in-out infinite;
+    transform-origin: center;
+}
+
+.capability-work-icon--voice::after {
+    position: absolute;
+    z-index: -1;
+    inset: -4px;
+    border: 1px solid rgba(13, 148, 136, 0.25);
+    border-radius: 14px;
+    content: "";
+    animation: capability-icon-listen 2.8s ease-out infinite;
+    pointer-events: none;
+}
+
+.capability-work-icon--voice svg {
+    animation: capability-icon-voice 2.8s ease-in-out infinite;
+}
+
+.capability-work-icon--modernization svg path {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: capability-icon-layers 3.4s ease-in-out infinite;
+}
+.capability-work-icon--modernization svg path:nth-of-type(2) {
+    animation-delay: 120ms;
+}
+.capability-work-icon--modernization svg path:nth-of-type(3) {
+    animation-delay: 240ms;
 }
 
 .capability-work-indicator {
@@ -589,37 +630,124 @@ button {
 
 .capability-work-indicator i {
     display: block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #818cf8;
-    opacity: 0.72;
+    border-radius: 999px;
 }
 
-.capability-work-indicator--chat i {
-    background: #38a3cf;
+.capability-work-indicator--flow {
+    gap: 0;
 }
+.capability-work-indicator--flow i {
+    width: 7px;
+    height: 7px;
+    border: 1.5px solid #818cf8;
+    background: #ffffff;
+}
+.capability-work-indicator--flow i:nth-child(2) {
+    width: 13px;
+    height: 1px;
+    border: 0;
+    border-radius: 0;
+    background: #818cf8;
+}
+.capability-work-indicator--flow i:nth-child(1) {
+    animation: capability-indicator-pulse 2.6s ease-in-out infinite;
+}
+.capability-work-indicator--flow i:nth-child(3) {
+    animation: capability-indicator-pulse 2.6s ease-in-out 1.3s infinite;
+}
+
+.capability-work-indicator--chat {
+    gap: 4px;
+    border: 1px solid #bae6fd;
+    border-radius: 999px;
+    padding: 5px 9px;
+    background: #f0f9ff;
+}
+.capability-work-indicator--chat i {
+    width: 6px;
+    height: 6px;
+    background: #7dd3fc;
+}
+.capability-work-indicator--chat i:nth-child(2) {
+    animation: capability-indicator-pulse 1.4s ease-in-out infinite;
+}
+.capability-work-indicator--chat i:nth-child(3) {
+    animation: capability-indicator-pulse 1.4s ease-in-out 280ms infinite;
+}
+
+.capability-work-indicator--voice {
+    align-items: center;
+    gap: 3px;
+    height: 28px;
+}
+.capability-work-indicator--voice i {
+    width: 3px;
+    min-height: 6px;
+    border-radius: 3px;
+    background: #0d9488;
+    opacity: 0.78;
+    transform-origin: center;
+    animation: capability-indicator-wave 1.2s ease-in-out infinite alternate;
+}
+.capability-work-indicator--voice i:nth-child(2) { animation-delay: 100ms; }
+.capability-work-indicator--voice i:nth-child(3) { animation-delay: 220ms; }
+.capability-work-indicator--voice i:nth-child(4) { animation-delay: 340ms; }
+.capability-work-indicator--voice i:nth-child(5) { animation-delay: 180ms; }
+
 .capability-work-indicator--layers {
     flex-direction: column-reverse;
     align-items: flex-end;
     gap: 2px;
 }
 .capability-work-indicator--layers i {
-    height: 3px;
-    border-radius: 2px;
-}
-.capability-work-indicator--layers i:nth-child(1) { width: 24px; }
-.capability-work-indicator--layers i:nth-child(2) { width: 18px; opacity: 0.56; }
-.capability-work-indicator--layers i:nth-child(3) { width: 12px; opacity: 0.4; }
-.capability-work-indicator--code i {
-    width: 20px;
     height: 4px;
-    border-radius: 2px;
-    background: #64748b;
+    border-radius: 3px;
+    background: #334155;
 }
-.capability-work-indicator--code i:nth-child(2) { width: 13px; opacity: 0.55; }
-.capability-work-indicator--code i:nth-child(3) { width: 17px; opacity: 0.72; }
+.capability-work-indicator--layers i:nth-child(1) { width: 25px; }
+.capability-work-indicator--layers i:nth-child(2) { width: 20px; animation: capability-stack-shift 2.8s ease-in-out infinite; }
+.capability-work-indicator--layers i:nth-child(3) { width: 15px; animation: capability-stack-shift 2.8s ease-in-out 180ms infinite; }
 
+@keyframes capability-icon-flow {
+    0%, 100% { transform: translateX(0); opacity: 1; }
+    50% { transform: translateX(1.5px); opacity: 0.76; }
+}
+@keyframes capability-icon-chat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-1.5px) scale(1.035); }
+}
+@keyframes capability-icon-listen {
+    0% { transform: scale(0.94); opacity: 0.7; }
+    75%, 100% { transform: scale(1.12); opacity: 0; }
+}
+@keyframes capability-icon-voice {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-1px); }
+}
+@keyframes capability-icon-layers {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-1.1px); }
+}
+@keyframes capability-indicator-pulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.92); }
+    50% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes capability-indicator-wave {
+    from { transform: scaleY(0.62); opacity: 0.55; }
+    to { transform: scaleY(1); opacity: 1; }
+}
+@keyframes capability-stack-shift {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .capability-work-icon svg,
+    .capability-work-icon::after,
+    .capability-work-indicator i {
+        animation: none !important;
+    }
+}
 @media (max-width: 1100px) {
     .capability-feature-card {
         min-height: 0;

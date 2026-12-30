@@ -4,9 +4,9 @@ import Container from "@/components/layout/Container";
 import SectionHeader from "./SectionHeader";
 import {
     BrainCircuit,
-    Code2,
     Layers3,
-    MessageCircle,
+    MessageSquare,
+    Mic,
     Workflow,
     type LucideIcon,
 } from "lucide-react";
@@ -98,7 +98,6 @@ type WorkArea = {
     title: string;
     description: string;
     icon: LucideIcon;
-    badge: string;
     footer: string;
 };
 
@@ -109,17 +108,23 @@ const workAreas: WorkArea[] = [
         description:
             "Connect enterprise systems and orchestrate repeatable work across teams and business processes.",
         icon: Workflow,
-        badge: "indigo",
-        footer: "ORCHESTRATION",
+        footer: "Orchestration",
     },
     {
-        id: "conversations",
-        title: "AI Chat & AI Voice",
+        id: "chat",
+        title: "AI Chat",
         description:
-            "Natural, context-aware conversations across digital channels and real-time voice experiences.",
-        icon: MessageCircle,
-        badge: "sky",
-        footer: "OMNICHANNEL",
+            "Natural, context-aware conversational experiences across web portals, Slack, Teams, and digital channels.",
+        icon: MessageSquare,
+        footer: "Omnichannel",
+    },
+    {
+        id: "voice",
+        title: "AI Voice",
+        description:
+            "Low-latency, real-time voice agents for enterprise telephony, call routing, and automated resolution.",
+        icon: Mic,
+        footer: "Real-Time Audio",
     },
     {
         id: "modernization",
@@ -127,17 +132,7 @@ const workAreas: WorkArea[] = [
         description:
             "Modernize legacy applications and platforms with scalable architecture and cleaner experiences.",
         icon: Layers3,
-        badge: "teal",
-        footer: "SCALABLE STACK",
-    },
-    {
-        id: "productivity",
-        title: "Developer Productivity",
-        description:
-            "AI-assisted tooling, code governance and delivery automation that help teams build and ship better software.",
-        icon: Code2,
-        badge: "slate",
-        footer: "AI-ASSISTED DELIVERY",
+        footer: "Scalable Stack",
     },
 ];
 
@@ -150,7 +145,7 @@ function WorkAreaIndicator({ id }: { id: string }) {
         );
     }
 
-    if (id === "conversations") {
+    if (id === "chat") {
         return (
             <span className="capability-work-indicator capability-work-indicator--chat" aria-hidden="true">
                 <i /><i /><i />
@@ -158,16 +153,18 @@ function WorkAreaIndicator({ id }: { id: string }) {
         );
     }
 
-    if (id === "modernization") {
+    if (id === "voice") {
         return (
-            <span className="capability-work-indicator capability-work-indicator--layers" aria-hidden="true">
-                <i /><i /><i />
+            <span className="capability-work-indicator capability-work-indicator--voice" aria-hidden="true">
+                {[12, 19, 25, 17, 12].map((height, index) => (
+                    <i key={index} style={{ height: height + "px" }} />
+                ))}
             </span>
         );
     }
 
     return (
-        <span className="capability-work-indicator capability-work-indicator--code" aria-hidden="true">
+        <span className="capability-work-indicator capability-work-indicator--layers" aria-hidden="true">
             <i /><i /><i />
         </span>
     );
@@ -179,8 +176,8 @@ function WorkAreaCard({ area }: { area: WorkArea }) {
     return (
         <article className="capability-work-card">
             <div className="capability-work-main">
-                <div className={"capability-work-icon capability-work-icon--" + area.badge}>
-                    <Icon size={21} strokeWidth={1.75} />
+                <div className={"capability-work-icon capability-work-icon--" + area.id}>
+                    <Icon size={22} strokeWidth={1.75} />
                 </div>
                 <h3>{area.title}</h3>
                 <p>{area.description}</p>
