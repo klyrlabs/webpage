@@ -5,6 +5,7 @@ import SectionHeader from "./SectionHeader";
 import {
     BrainCircuit,
     Layers3,
+    Workflow,
 } from "lucide-react";
 
 function AgenticDiagram() {
@@ -60,18 +61,29 @@ const serviceNowCapabilities = [
 function ServiceNowDiagram() {
     return (
         <div className="capability-diagram capability-diagram--servicenow">
-            <svg className="capability-diagram-connectors capability-diagram-connectors--servicenow" viewBox="0 0 800 240" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                <path d="M222 120 C285 120 300 38 382 38" stroke="#CBD5E1" strokeWidth="1.4" />
-                <path d="M222 120 C285 120 300 92 382 92" stroke="#CBD5E1" strokeWidth="1.4" />
-                <path d="M222 120 C285 120 300 148 382 148" stroke="#CBD5E1" strokeWidth="1.4" />
-                <path d="M222 120 C285 120 300 202 382 202" stroke="#CBD5E1" strokeWidth="1.4" />
-                <circle cx="222" cy="120" r="4" fill="#0D9488" />
+            <svg className="capability-diagram-connectors capability-diagram-connectors--servicenow" viewBox="0 0 640 240" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M98 120H112" stroke="#B8C8C9" strokeWidth="1.5" />
+                <path d="M228 120C246 120 246 37 264 37" stroke="#B8C8C9" strokeWidth="1.4" />
+                <path d="M228 120C246 120 246 87 264 87" stroke="#B8C8C9" strokeWidth="1.4" />
+                <path d="M228 120C246 120 246 137 264 137" stroke="#B8C8C9" strokeWidth="1.4" />
+                <path d="M228 120C246 120 246 187 264 187" stroke="#B8C8C9" strokeWidth="1.4" />
+                <circle cx="228" cy="120" r="3.5" fill="#0D9488" />
+                <circle cx="264" cy="37" r="2.5" fill="#0D9488" />
+                <circle cx="264" cy="87" r="2.5" fill="#0284C7" />
+                <circle cx="264" cy="137" r="2.5" fill="#4F46E5" />
+                <circle cx="264" cy="187" r="2.5" fill="#64748B" />
             </svg>
 
-            <div className="capability-platform-hub">
-                <Layers3 size={25} strokeWidth={1.6} />
-                <strong>KLYR ServiceNow</strong>
-                <span>PLATFORM ENGINE</span>
+            <div className="capability-platform-core">
+                <Layers3 size={23} strokeWidth={1.65} />
+                <strong>ServiceNow</strong>
+                <span>PLATFORM CORE</span>
+            </div>
+
+            <div className="capability-klyr-service">
+                <Workflow size={22} strokeWidth={1.65} />
+                <strong>KLYR Labs Service</strong>
+                <span>SERVICE LAYER</span>
             </div>
 
             <div className="capability-platform-rows">

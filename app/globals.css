@@ -366,43 +366,50 @@ button {
 /* ServiceNow: platform hub branching into four static capability rows. */
 .capability-diagram--servicenow {
     display: flex;
+    min-height: 240px;
     align-items: center;
-    justify-content: space-between;
-    gap: 22px;
-    padding: 18px;
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 14px;
 }
 
 .capability-diagram-connectors--servicenow {
     color: #0d9488;
 }
 
-.capability-platform-hub {
+.capability-platform-core,
+.capability-klyr-service {
     position: relative;
     z-index: 2;
     display: flex;
-    width: 104px;
+    min-width: 0;
     min-height: 112px;
-    flex: 0 0 104px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    border: 1px solid #c7e9e4;
+    border: 1px solid;
     border-radius: 13px;
-    padding: 10px 5px;
-    background: linear-gradient(155deg, #ffffff 0%, #effaf8 100%);
-    color: #0d9488;
+    padding: 9px 5px;
     text-align: center;
-    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.045);
+    box-shadow: 0 2px 8px rgba(13, 148, 136, 0.035);
 }
 
-.capability-platform-hub strong {
+.capability-platform-core {
+    width: 98px;
+    flex: 0 0 98px;
+    border-color: #c7e9e4;
+    background: linear-gradient(155deg, #ffffff 0%, #effaf8 100%);
+    color: #0d9488;
+}
+
+.capability-platform-core strong {
     margin-top: 6px;
     color: #25434a;
     font-size: 10px;
     font-weight: 700;
     white-space: nowrap;
 }
-.capability-platform-hub span {
+.capability-platform-core span {
     margin-top: 4px;
     color: #6d9b98;
     font-family: var(--font-geist-mono);
@@ -412,17 +419,40 @@ button {
     white-space: nowrap;
 }
 
+.capability-klyr-service {
+    width: 116px;
+    flex: 0 0 116px;
+    border-color: #d9defb;
+    background: linear-gradient(155deg, #ffffff 0%, #f5f6ff 100%);
+    color: #6366a8;
+}
+
+.capability-klyr-service strong {
+    max-width: 100%;
+    margin-top: 7px;
+    color: #35405b;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+.capability-klyr-service span {
+    margin-top: 4px;
+    color: #858bb7;
+    font-family: var(--font-geist-mono);
+    font-size: 6px;
+    font-weight: 650;
+    letter-spacing: 0.055em;
+}
+
 .capability-platform-rows {
     position: relative;
     z-index: 2;
     display: flex;
-    width: 420px;
-    max-width: calc(100% - 126px);
+    width: auto;
     min-width: 0;
-    flex: 0 1 420px;
+    flex: 1 1 0;
     flex-direction: column;
     gap: 8px;
-    margin-left: auto;
 }
 
 .capability-platform-row {
@@ -436,8 +466,6 @@ button {
     padding: 6px 12px;
     background: rgba(255, 255, 255, 0.97);
 }
-
-
 
 .capability-platform-row-dot {
     width: 7px;
@@ -456,7 +484,6 @@ button {
     flex-direction: column;
     gap: 2px;
 }
-
 .capability-platform-row strong {
     overflow: hidden;
     color: #1e293b;
@@ -473,13 +500,6 @@ button {
     text-overflow: ellipsis;
     white-space: nowrap;
 }
-
-
-
-
-
-
-
 
 /* Four What We Do cards — exact layout and motion language from the HTML reference. */
 .capability-work-grid {
@@ -747,21 +767,23 @@ button {
         font-size: 9px;
     }
 
-    .capability-platform-hub {
-        width: 98px;
-        flex-basis: 98px;
+    .capability-diagram--servicenow {
+        gap: 10px;
+        padding: 12px;
     }
 
-    .capability-diagram--servicenow {
-        gap: 16px;
-        padding: 13px;
+    .capability-platform-core {
+        width: 84px;
+        flex-basis: 84px;
+    }
+
+    .capability-klyr-service {
+        width: 100px;
+        flex-basis: 100px;
     }
 
     .capability-platform-rows {
-        width: 380px;
-        max-width: calc(100% - 114px);
-        flex: 0 1 380px;
-        margin-left: auto;
+        flex: 1 1 0;
     }
 
     .capability-work-grid {
@@ -829,44 +851,58 @@ button {
     }
 
     .capability-diagram--servicenow {
-        gap: 10px;
-        padding: 10px;
+        min-height: 226px;
+        gap: 7px;
+        padding: 9px;
     }
 
-    .capability-platform-hub {
-        width: 88px;
-        min-height: 104px;
-        flex-basis: 88px;
-        padding-inline: 4px;
+    .capability-platform-core {
+        width: 70px;
+        min-height: 96px;
+        flex-basis: 70px;
+        padding-inline: 3px;
     }
 
-    .capability-platform-hub strong {
-        font-size: 9px;
+    .capability-platform-core strong {
+        font-size: 8px;
     }
 
-    .capability-platform-hub span {
+    .capability-platform-core span {
+        font-size: 5px;
+    }
+
+    .capability-klyr-service {
+        width: 86px;
+        min-height: 96px;
+        flex-basis: 86px;
+        padding-inline: 3px;
+    }
+
+    .capability-klyr-service strong {
+        font-size: 8px;
+    }
+
+    .capability-klyr-service span {
         font-size: 5px;
     }
 
     .capability-platform-rows {
-        width: 300px;
-        max-width: calc(100% - 98px);
-        flex: 0 1 300px;
+        flex: 1 1 0;
         gap: 7px;
-        margin-left: auto;
     }
 
     .capability-platform-row {
         min-height: 36px;
-        padding-inline: 9px;
+        gap: 6px;
+        padding-inline: 6px;
     }
 
     .capability-platform-row strong {
-        font-size: 9px;
+        font-size: 8px;
     }
 
     .capability-platform-row-copy > span {
-        font-size: 8px;
+        font-size: 7px;
     }
 
     .capability-work-grid {
@@ -911,36 +947,61 @@ button {
     }
 
     .capability-diagram--servicenow {
-        gap: 7px;
-        padding: 8px;
+        min-height: 218px;
+        gap: 5px;
+        padding: 7px;
     }
 
-    .capability-platform-hub {
-        width: 74px;
-        min-height: 92px;
-        flex-basis: 74px;
-        padding-inline: 3px;
+    .capability-platform-core {
+        width: 58px;
+        min-height: 88px;
+        flex-basis: 58px;
+        padding-inline: 2px;
     }
 
-    .capability-platform-hub strong {
-        font-size: 7.5px;
+    .capability-platform-core svg {
+        width: 17px;
+        height: 17px;
     }
 
-    .capability-platform-hub span {
-        font-size: 4.5px;
+    .capability-platform-core strong {
+        font-size: 7px;
+    }
+
+    .capability-platform-core span {
+        font-size: 4px;
+    }
+
+    .capability-klyr-service {
+        width: 70px;
+        min-height: 88px;
+        flex-basis: 70px;
+        padding-inline: 2px;
+    }
+
+    .capability-klyr-service svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .capability-klyr-service strong {
+        font-size: 7px;
+        line-height: 1.15;
+    }
+
+    .capability-klyr-service span {
+        font-size: 4px;
     }
 
     .capability-platform-rows {
-        width: 230px;
-        max-width: calc(100% - 84px);
-        flex: 0 1 230px;
-        gap: 6px;
-        margin-left: auto;
+        flex: 1 1 0;
+        gap: 5px;
     }
 
     .capability-platform-row {
-        min-height: 33px;
-        padding-inline: 6px;
+        min-height: 34px;
+        gap: 4px;
+        padding-inline: 4px;
     }
 
     .capability-platform-row-dot {
@@ -950,11 +1011,11 @@ button {
     }
 
     .capability-platform-row strong {
-        font-size: 7.5px;
+        font-size: 7px;
     }
 
     .capability-platform-row-copy > span {
-        font-size: 6.5px;
+        font-size: 6px;
     }
 
     .capability-work-grid {
