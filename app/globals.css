@@ -435,7 +435,7 @@ button {
     white-space: nowrap;
 }
 
-.capability-flow-item span:not(.capability-platform-row-dot) {
+.capability-flow-item > div > span {
     overflow: hidden;
     color: #91a0b1;
     font-size: 8px;
@@ -939,7 +939,7 @@ button {
         font-size: 9px;
     }
 
-    .capability-flow-item span:not(.capability-platform-row-dot) {
+    .capability-flow-item > div > span {
         font-size: 7px;
     }
 
