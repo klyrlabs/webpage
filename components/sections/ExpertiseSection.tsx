@@ -127,11 +127,11 @@ export default function ExpertiseSection() {
                     eyebrow="Capabilities"
                     title={
                         <>
-                            We engineer the intelligence{" "}
-                            <span className="text-[var(--brand)]">behind better experiences.</span>
+                            End-to-end engineering for the{" "}
+                            <span className="text-[var(--brand)]">autonomous enterprise.</span>
                         </>
                     }
-                    description="KLYR Labs brings together Agentic AI, ServiceNow expertise and practical enterprise automation—from architecture through to experiences people use every day."
+                    description="From intelligent AI systems and modern platforms to connected applications and enterprise automation, we build solutions designed to handle real-world complexity and evolve with your business."
                 />
 
                 <div className="capability-feature-grid">
