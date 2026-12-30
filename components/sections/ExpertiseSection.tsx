@@ -3,38 +3,54 @@
 import Container from "@/components/layout/Container";
 import SectionHeader from "./SectionHeader";
 import KlyrOrb from "@/components/ui/KlyrOrb";
+import { Bot, ShieldCheck, Network, Sparkles } from "lucide-react";
 
-const agenticStages = [
-    { label: "CONTEXT", detail: "Enterprise knowledge" },
-    { label: "REASON", detail: "Plan & coordinate" },
-    { label: "GOVERN", detail: "Policy guardrails" },
-    { label: "EXECUTE", detail: "Tools & actions" },
-];
-
-const serviceNowStages = [
-    { label: "KNOWLEDGE", detail: "Connected content" },
-    { label: "AI SEARCH", detail: "Find what matters" },
-    { label: "NOW ASSIST", detail: "Assist & generate" },
-    { label: "WORKFLOWS", detail: "Act in-platform" },
-];
-
-function ArchitectureLine({
-    stages,
-}: {
-    stages: { label: string; detail: string }[];
-}) {
+function AgenticArtwork() {
     return (
-        <div className="capability-architecture-line">
-            {stages.map((stage, index) => (
-                <div className="capability-architecture-step" key={stage.label}>
-                    <span className="capability-architecture-dot" aria-hidden="true" />
-                    <span className="capability-architecture-label">{stage.label}</span>
-                    <strong>{stage.detail}</strong>
-                    {index < stages.length - 1 && (
-                        <span className="capability-architecture-connector" aria-hidden="true" />
-                    )}
-                </div>
-            ))}
+        <div className="capability-feature-art capability-feature-art--agentic">
+            <span className="capability-art-halo capability-art-halo--agentic" />
+            <KlyrOrb
+                size={174}
+                palette="aurora"
+                mode="thinking"
+                animated={false}
+                label="KLYR Agentic AI visual"
+                className="capability-agentic-orb"
+            />
+            <div className="capability-orbit-tag capability-orbit-tag--context">
+                <Network size={14} />
+                <span>Enterprise context</span>
+            </div>
+            <div className="capability-orbit-tag capability-orbit-tag--guardrails">
+                <ShieldCheck size={14} />
+                <span>Policy guardrails</span>
+            </div>
+            <div className="capability-orbit-tag capability-orbit-tag--tools">
+                <Bot size={14} />
+                <span>Tools & actions</span>
+            </div>
+        </div>
+    );
+}
+
+function ServiceNowArtwork() {
+    return (
+        <div className="capability-feature-art capability-feature-art--servicenow">
+            <span className="capability-art-halo capability-art-halo--servicenow" />
+            <KlyrOrb
+                size={146}
+                palette="ocean"
+                mode="thinking"
+                animated={false}
+                label="KLYR ServiceNow AI visual"
+                className="capability-servicenow-orb"
+            />
+            <div className="capability-servicenow-stack">
+                <div><span>AI EXPERIENCE</span><strong>Now Assist · AI Search</strong></div>
+                <div><span>SERVICE OPERATIONS</span><strong>ITSM · CSM · HRSD</strong></div>
+                <div><span>PLATFORM FOUNDATION</span><strong>CMDB · CSDM · ITOM</strong></div>
+                <div><span>CONNECTIVITY</span><strong>IntegrationHub · APIs</strong></div>
+            </div>
         </div>
     );
 }
@@ -43,13 +59,13 @@ function AutomationArtwork() {
     return (
         <div className="capability-small-art capability-small-art--automation" aria-hidden="true">
             <svg viewBox="0 0 220 112" fill="none">
-                <path d="M34 57H92M128 57H185M110 20V57M110 57V94" stroke="white" strokeOpacity=".52" strokeWidth="1.4" />
-                <path d="M92 57L110 39L128 57L110 75L92 57Z" stroke="white" strokeOpacity=".8" strokeWidth="1.4" />
-                <circle cx="34" cy="57" r="13" fill="white" fillOpacity=".2" stroke="white" strokeOpacity=".8" />
-                <circle cx="185" cy="57" r="13" fill="white" fillOpacity=".2" stroke="white" strokeOpacity=".8" />
-                <circle cx="110" cy="20" r="8" fill="white" fillOpacity=".25" stroke="white" strokeOpacity=".72" />
-                <circle cx="110" cy="94" r="8" fill="white" fillOpacity=".25" stroke="white" strokeOpacity=".72" />
-                <circle cx="110" cy="57" r="5" fill="white" fillOpacity=".9" />
+                <path d="M35 56H91M129 56H185M110 20V38M110 74V92" stroke="white" strokeOpacity=".6" strokeWidth="1.6" />
+                <path d="M91 56L110 37L129 56L110 75L91 56Z" fill="white" fillOpacity=".1" stroke="white" strokeOpacity=".9" strokeWidth="1.5" />
+                <circle cx="35" cy="56" r="13" fill="white" fillOpacity=".13" stroke="white" strokeOpacity=".88" strokeWidth="1.5" />
+                <circle cx="185" cy="56" r="13" fill="white" fillOpacity=".13" stroke="white" strokeOpacity=".88" strokeWidth="1.5" />
+                <circle cx="110" cy="20" r="8" fill="white" fillOpacity=".16" stroke="white" strokeOpacity=".72" />
+                <circle cx="110" cy="92" r="8" fill="white" fillOpacity=".16" stroke="white" strokeOpacity=".72" />
+                <circle cx="110" cy="56" r="4.5" fill="white" />
             </svg>
         </div>
     );
@@ -111,54 +127,46 @@ export default function ExpertiseSection() {
                     eyebrow="Capabilities"
                     title={
                         <>
-                            Engineering intelligence for the{" "}
-                            <span className="text-[var(--brand)]">AI era.</span>
+                            We engineer the intelligence{" "}
+                            <span className="text-[var(--brand)]">behind better experiences.</span>
                         </>
                     }
-                    description="We architect the intelligence layer and engineer the experiences that bring it into everyday enterprise work."
+                    description="KLYR Labs brings together Agentic AI, ServiceNow expertise and practical enterprise automation—from architecture through to experiences people use every day."
                 />
 
                 <div className="capability-feature-grid">
                     <article className="capability-feature-card capability-feature-card--agentic">
                         <div className="capability-feature-copy">
-                            <span className="capability-feature-kicker">AGENTIC AI</span>
-                            <h3>Agentic AI Architecture</h3>
+                            <span className="capability-feature-kicker">01 / AI ENGINEERING</span>
+                            <h3>Agentic AI</h3>
                             <p>
-                                Intelligent systems that reason, plan and use enterprise tools to
-                                complete multi-step workflows—with context, governance and human
-                                oversight built in.
+                                We design and build production-ready AI agents that understand
+                                enterprise context, reason across tasks, use tools and execute
+                                workflows with the right guardrails.
                             </p>
                         </div>
-
-                        <div className="capability-feature-visual capability-feature-visual--agentic">
-                            <div className="capability-visual-caption">FROM INTENT TO CONTROLLED ACTION</div>
-                            <ArchitectureLine stages={agenticStages} />
-                        </div>
+                        <AgenticArtwork />
                     </article>
 
                     <article className="capability-feature-card capability-feature-card--servicenow">
                         <div className="capability-feature-copy">
-                            <span className="capability-feature-kicker">SERVICENOW AI</span>
+                            <span className="capability-feature-kicker">02 / PLATFORM + AI</span>
                             <h3>ServiceNow AI</h3>
                             <p>
-                                Bring Now Assist, AI Search and intelligent agents into the
-                                workflows your teams already rely on—connecting enterprise
-                                knowledge to meaningful action.
+                                We engineer ServiceNow platforms and intelligent workflows,
+                                bringing together Now Assist, AI Search, service operations,
+                                data foundations and enterprise integrations.
                             </p>
                         </div>
-
-                        <div className="capability-feature-visual capability-feature-visual--servicenow">
-                            <div className="capability-visual-caption">INTELLIGENCE ACROSS THE PLATFORM</div>
-                            <ArchitectureLine stages={serviceNowStages} />
-                        </div>
+                        <ServiceNowArtwork />
                     </article>
                 </div>
 
                 <div className="capability-small-grid">
                     <SmallCapability
                         id="automation"
-                        title="Automation"
-                        description="Agents that connect tools and carry repeatable work through to completion."
+                        title="Workflow Automation"
+                        description="Connect enterprise tools and orchestrate repeatable work across teams and systems."
                     >
                         <AutomationArtwork />
                     </SmallCapability>
@@ -166,31 +174,31 @@ export default function ExpertiseSection() {
                     <SmallCapability
                         id="resolution"
                         title="Auto Resolution"
-                        description="Resolve common requests with intent, knowledge and workflow actions."
+                        description="Resolve common requests with knowledge, context and governed workflow actions."
                     >
                         <ResolutionArtwork />
                     </SmallCapability>
 
                     <SmallCapability
                         id="chat"
-                        title="Chat"
-                        description="Context-aware conversations grounded in enterprise knowledge and services."
+                        title="AI Chat"
+                        description="Build useful conversational experiences grounded in enterprise knowledge and services."
                     >
                         <div className="capability-small-art capability-small-art--chat">
                             <KlyrOrb
-                                size={104}
+                                size={108}
                                 palette="aurora"
                                 mode="idle"
                                 animated={false}
-                                label="KLYR AI chat orb"
+                                label="KLYR conversational AI orb"
                             />
                         </div>
                     </SmallCapability>
 
                     <SmallCapability
                         id="voice"
-                        title="Voice"
-                        description="Natural voice journeys for enquiries, bookings and real-time support."
+                        title="Voice AI"
+                        description="Create natural voice experiences for enquiries, bookings and customer support."
                     >
                         <VoiceArtwork />
                     </SmallCapability>
