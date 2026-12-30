@@ -5,10 +5,6 @@ import SectionHeader from "./SectionHeader";
 import {
     BrainCircuit,
     Layers3,
-    MessageSquare,
-    Mic,
-    Workflow,
-    type LucideIcon,
 } from "lucide-react";
 
 function AgenticDiagram() {
@@ -97,7 +93,6 @@ type WorkArea = {
     id: string;
     title: string;
     description: string;
-    icon: LucideIcon;
     footer: string;
 };
 
@@ -107,7 +102,6 @@ const workAreas: WorkArea[] = [
         title: "Workflow Automation",
         description:
             "Connect enterprise systems and orchestrate repeatable work across teams and business processes.",
-        icon: Workflow,
         footer: "Orchestration",
     },
     {
@@ -115,7 +109,6 @@ const workAreas: WorkArea[] = [
         title: "AI Chat",
         description:
             "Natural, context-aware conversational experiences across web portals, Slack, Teams, and digital channels.",
-        icon: MessageSquare,
         footer: "Omnichannel",
     },
     {
@@ -123,7 +116,6 @@ const workAreas: WorkArea[] = [
         title: "AI Voice",
         description:
             "Low-latency, real-time voice agents for enterprise telephony, call routing, and automated resolution.",
-        icon: Mic,
         footer: "Real-Time Audio",
     },
     {
@@ -131,63 +123,87 @@ const workAreas: WorkArea[] = [
         title: "Platform Modernization",
         description:
             "Modernize legacy applications and platforms with scalable architecture and cleaner experiences.",
-        icon: Layers3,
         footer: "Scalable Stack",
     },
 ];
 
+function WorkAreaIcon({ id }: { id: string }) {
+    return (
+        <div className={"capability-work-icon capability-work-icon--" + id} aria-hidden="true">
+            {id === "automation" && (
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="3" y="3" width="6" height="6" rx="1.5" />
+                    <rect x="15" y="15" width="6" height="6" rx="1.5" />
+                    <path d="M9 6h4a2 2 0 0 1 2 2v7" />
+                </svg>
+            )}
+            {id === "chat" && (
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+            )}
+            {id === "voice" && (
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                    <line x1="12" y1="19" x2="12" y2="22" />
+                </svg>
+            )}
+            {id === "modernization" && (
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 12 12 17 22 12" />
+                    <polyline points="2 17 12 22 22 17" />
+                </svg>
+            )}
+        </div>
+    );
+}
+
 function WorkAreaIndicator({ id }: { id: string }) {
     if (id === "automation") {
         return (
-            <span className="capability-work-indicator capability-work-indicator--flow" aria-hidden="true">
-                <i /><i /><i />
-            </span>
+            <div className="wf-indicator" aria-hidden="true">
+                <div className="wf-track">
+                    <div className="wf-signal" />
+                </div>
+                <div className="wf-nodes">
+                    <span className="wf-dot" />
+                    <span className="wf-dot" />
+                    <span className="wf-dot" />
+                </div>
+            </div>
         );
     }
 
     if (id === "chat") {
         return (
-            <span className="capability-work-indicator capability-work-indicator--chat" aria-hidden="true">
-                <i /><i /><i />
-            </span>
+            <div className="chat-indicator" aria-hidden="true">
+                <span className="chat-dot" />
+                <span className="chat-dot" />
+                <span className="chat-dot" />
+            </div>
         );
     }
 
     if (id === "voice") {
         return (
-            <span className="capability-work-indicator capability-work-indicator--voice" aria-hidden="true">
-                {[12, 19, 25, 17, 12].map((height, index) => (
-                    <i key={index} style={{ height: height + "px" }} />
-                ))}
-            </span>
+            <div className="voice-indicator" aria-hidden="true">
+                <span className="voice-bar" />
+                <span className="voice-bar" />
+                <span className="voice-bar" />
+                <span className="voice-bar" />
+                <span className="voice-bar" />
+            </div>
         );
     }
 
     return (
-        <span className="capability-work-indicator capability-work-indicator--layers" aria-hidden="true">
-            <i /><i /><i />
-        </span>
-    );
-}
-
-function WorkAreaCard({ area }: { area: WorkArea }) {
-    const Icon = area.icon;
-
-    return (
-        <article className="capability-work-card">
-            <div className="capability-work-main">
-                <div className={"capability-work-icon capability-work-icon--" + area.id}>
-                    <Icon size={22} strokeWidth={1.75} />
-                </div>
-                <h3>{area.title}</h3>
-                <p>{area.description}</p>
-            </div>
-
-            <div className="capability-work-footer">
-                <span>{area.footer}</span>
-                <WorkAreaIndicator id={area.id} />
-            </div>
-        </article>
+        <div className="layers-indicator" aria-hidden="true">
+            <span className="stack-bar" />
+            <span className="stack-bar" />
+            <span className="stack-bar" />
+        </div>
     );
 }
 
