@@ -9,13 +9,8 @@ export default function AnnouncementBar() {
             <Container>
                 <div className="flex min-h-10 flex-wrap items-center justify-center gap-x-3 gap-y-2 py-2 sm:gap-x-4">
                     <p className="text-center text-[13px] font-medium leading-5 sm:text-sm">
-                        Have an engineering challenge? Start with a complimentary POC. No sales fluff.
+                        Start with a complimentary POC
                     </p>
-
-                    <span
-                        aria-hidden="true"
-                        className="hidden h-3.5 w-px bg-[var(--foreground)]/20 sm:block"
-                    />
 
                     <a
                         href="#principal-engagement"
