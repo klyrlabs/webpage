@@ -241,10 +241,6 @@ export default function ExpertiseSection() {
 
                 <div className="capability-feature-grid">
                     <article className="capability-feature-card">
-                        <div className="capability-card-topline">
-                            <span className="capability-card-kicker">AGENTIC_AI</span>
-                            <span className="capability-card-meta">GUARDRAILS: BUILT-IN</span>
-                        </div>
                         <div className="capability-feature-copy">
                             <h3>Agentic AI</h3>
                             <p>
@@ -257,10 +253,6 @@ export default function ExpertiseSection() {
                     </article>
 
                     <article className="capability-feature-card">
-                        <div className="capability-card-topline">
-                            <span className="capability-card-kicker">PLATFORM_CORE</span>
-                            <span className="capability-card-meta">CSDM · NOW ASSIST</span>
-                        </div>
                         <div className="capability-feature-copy">
                             <h3>ServiceNow AI</h3>
                             <p>
