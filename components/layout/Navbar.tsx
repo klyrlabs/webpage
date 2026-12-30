@@ -4,15 +4,19 @@ import Logo from "../ui/Logo";
 const links = [
     {
         label: "Capabilities",
-        href: "#capabilities",
+        href: "/#capabilities",
     },
     {
         label: "Methodology",
-        href: "#methodology",
+        href: "/#methodology",
+    },
+    {
+        label: "Laboratory",
+        href: "/lab",
     },
     {
         label: "Contact",
-        href: "#contact",
+        href: "/#contact",
     },
 ];
 

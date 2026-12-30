@@ -3,17 +3,18 @@ import Logo from "../ui/Logo";
 import { ArrowUpRight } from "lucide-react";
 
 const focusLinks = [
-    { label: "Agentic AI", href: "#capabilities" },
-    { label: "ServiceNow AI", href: "#capabilities" },
-    { label: "Workflow Automation", href: "#capabilities" },
-    { label: "AI Chat & Voice", href: "#capabilities" },
-    { label: "Platform Modernization", href: "#capabilities" },
+    { label: "Agentic AI", href: "/#capabilities" },
+    { label: "ServiceNow AI", href: "/#capabilities" },
+    { label: "Workflow Automation", href: "/#capabilities" },
+    { label: "AI Chat & Voice", href: "/#capabilities" },
+    { label: "Platform Modernization", href: "/#capabilities" },
 ];
 
 const exploreLinks = [
-    { label: "Capabilities", href: "#capabilities" },
-    { label: "Delivery Methodology", href: "#methodology" },
-    { label: "Contact", href: "#contact" },
+    { label: "Capabilities", href: "/#capabilities" },
+    { label: "Delivery Methodology", href: "/#methodology" },
+    { label: "Laboratory", href: "/lab" },
+    { label: "Contact", href: "/#contact" },
 ];
 
 const connectLinks = [
