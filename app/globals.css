@@ -1111,3 +1111,124 @@ button {
         radial-gradient(ellipse at 82% 45%, rgba(239, 183, 151, 0.24), transparent 42%),
         linear-gradient(108deg, #eee7f3 0%, #e7edf6 46%, #f3e6de 100%);
 }
+
+
+/* Delivery methodology */
+.methodology-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.methodology-card {
+    display: flex;
+    min-width: 0;
+    min-height: 196px;
+    flex-direction: column;
+    border: 1px solid #e2e8f0;
+    border-radius: 17px;
+    padding: 20px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
+}
+
+.methodology-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.methodology-number {
+    color: #a0aab8;
+    font-family: var(--font-geist-mono);
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+}
+
+.methodology-icon {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #56657d;
+}
+
+.methodology-card:nth-child(1) .methodology-icon {
+    border-color: #e0e7ff;
+    background: #eef2ff;
+    color: #4f46e5;
+}
+.methodology-card:nth-child(2) .methodology-icon {
+    border-color: #dbeafe;
+    background: #eff6ff;
+    color: #3976b7;
+}
+.methodology-card:nth-child(3) .methodology-icon {
+    border-color: #ccfbf1;
+    background: #f0fdfa;
+    color: #0d9488;
+}
+.methodology-card:nth-child(4) .methodology-icon {
+    border-color: #e2e8f0;
+    background: #f1f5f9;
+    color: #475569;
+}
+.methodology-card:nth-child(5) .methodology-icon {
+    border-color: #f3e8df;
+    background: #fbf4ef;
+    color: #b4775b;
+}
+
+.methodology-card h3 {
+    margin: 0 0 8px;
+    color: #172238;
+    font-size: 17px;
+    font-weight: 680;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+}
+
+.methodology-card p {
+    margin: 0;
+    color: #68758a;
+    font-size: 13px;
+    line-height: 1.58;
+}
+
+@media (max-width: 1100px) {
+    .methodology-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .methodology-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .methodology-card {
+        min-height: 184px;
+        padding: 17px;
+    }
+
+    .methodology-card-top {
+        margin-bottom: 17px;
+    }
+}
+
+@media (max-width: 430px) {
+    .methodology-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .methodology-card {
+        min-height: 0;
+    }
+}

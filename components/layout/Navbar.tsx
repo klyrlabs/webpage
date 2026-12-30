@@ -7,8 +7,8 @@ const links = [
         href: "#capabilities",
     },
     {
-        label: "Research",
-        href: "#research",
+        label: "Methodology",
+        href: "#methodology",
     },
     {
         label: "About",

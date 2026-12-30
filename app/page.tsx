@@ -2,6 +2,7 @@ import AnnouncementBar from "@/components/sections/AnnouncementBar";
 import Navbar from "@/components/layout/Navbar";
 import HeroSection from "@/components/sections/HeroSection";
 import ExpertiseSection from "@/components/sections/ExpertiseSection";
+import MethodologySection from "@/components/sections/MethodologySection";
 
 export default function Home() {
     return (
@@ -10,6 +11,7 @@ export default function Home() {
             <Navbar />
             <HeroSection />
             <ExpertiseSection />
+            <MethodologySection />
         </>
     );
 }
