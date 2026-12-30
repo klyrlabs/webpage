@@ -207,6 +207,23 @@ function WorkAreaIndicator({ id }: { id: string }) {
     );
 }
 
+function WorkAreaCard({ area }: { area: WorkArea }) {
+    return (
+        <article className="capability-work-card">
+            <div className="capability-work-main">
+                <WorkAreaIcon id={area.id} />
+                <h3>{area.title}</h3>
+                <p>{area.description}</p>
+            </div>
+
+            <div className="capability-work-footer">
+                <span>{area.footer}</span>
+                <WorkAreaIndicator id={area.id} />
+            </div>
+        </article>
+    );
+}
+
 export default function ExpertiseSection() {
     return (
         <section id="capabilities" className="py-12 lg:py-20">
