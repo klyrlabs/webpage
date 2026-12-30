@@ -2,11 +2,6 @@
 
 import Container from "@/components/layout/Container";
 import SectionHeader from "./SectionHeader";
-import {
-    BrainCircuit,
-    Workflow,
-} from "lucide-react";
-
 function AgenticDiagram() {
     return (
         <div className="capability-diagram capability-diagram--agentic">
@@ -31,11 +26,7 @@ function AgenticDiagram() {
             </div>
 
             <div className="capability-agent-hub">
-                <div className="capability-agent-hub-mark">
-                    <BrainCircuit size={25} strokeWidth={1.65} />
-                </div>
                 <strong>KLYR AI Agent</strong>
-                <span>CORE ENGINE</span>
             </div>
 
             <div className="capability-agent-node capability-agent-node--guardrails">
