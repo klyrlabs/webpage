@@ -1106,495 +1106,174 @@ button {
 }
 
 
-/* Delivery methodology: editorial rows with purpose-built engineering visuals. */
-.methodology-editorial {
-    border-top: 1px solid #dfe4ea;
-}
-
-.methodology-editorial-row {
+/* Delivery methodology: one connected pathway, not a row of separate cards. */
+.methodology-pathway {
     display: grid;
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-    align-items: center;
-    gap: clamp(36px, 6vw, 88px);
-    border-bottom: 1px solid #dfe4ea;
-    padding: 38px 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.025);
 }
 
-.methodology-editorial-copy {
-    min-width: 0;
-    padding: 4px 0;
-}
-
-.methodology-editorial-kicker {
+.methodology-stage {
+    position: relative;
     display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 22px;
+    min-width: 0;
+    flex-direction: column;
+    padding: 28px 30px 26px;
 }
 
-.methodology-editorial-kicker span:first-child {
-    color: #aab4c1;
+.methodology-stage:not(:last-child)::after {
+    position: absolute;
+    top: 26px;
+    right: 0;
+    bottom: 26px;
+    width: 1px;
+    background: #e8edf2;
+    content: "";
+}
+
+.methodology-stage-head {
+    display: flex;
+    min-width: 0;
+    min-height: 30px;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 29px;
+}
+
+.methodology-stage-number {
+    flex: 0 0 auto;
+    color: #c3cbd6;
     font-family: var(--font-geist-mono);
-    font-size: 20px;
+    font-size: 26px;
     font-weight: 550;
-    letter-spacing: -0.06em;
+    letter-spacing: -0.075em;
     line-height: 1;
 }
 
-.methodology-editorial-kicker span:last-child {
+.methodology-stage-phase {
+    min-width: 0;
     color: #8793a3;
     font-family: var(--font-geist-mono);
     font-size: 9px;
     font-weight: 650;
-    letter-spacing: 0.095em;
+    letter-spacing: 0.075em;
     line-height: 1.5;
 }
 
-.methodology-editorial-copy h3 {
-    margin: 0 0 12px;
-    color: #172238;
-    font-size: clamp(22px, 2.1vw, 27px);
-    font-weight: 680;
-    letter-spacing: -0.04em;
-    line-height: 1.2;
+.methodology-stage-icon {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: #738197;
 }
 
-.methodology-editorial-copy > p {
-    max-width: 490px;
+.methodology-stage:nth-child(1) .methodology-stage-icon { color: #6864c9; }
+.methodology-stage:nth-child(2) .methodology-stage-icon { color: #4e83b7; }
+.methodology-stage:nth-child(3) .methodology-stage-icon { color: #329b8e; }
+
+.methodology-stage h3 {
+    margin: 0 0 10px;
+    color: #172238;
+    font-size: 21px;
+    font-weight: 690;
+    letter-spacing: -0.03em;
+    line-height: 1.23;
+}
+
+.methodology-stage > p {
     margin: 0;
     color: #68758a;
-    font-size: 15px;
-    line-height: 1.75;
+    font-size: 14px;
+    line-height: 1.68;
 }
 
-.methodology-editorial-output {
+.methodology-output {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 12px;
-    margin-top: 26px;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 22px;
+    border-top: 1px solid #edf0f4;
+    padding-top: 14px;
 }
 
-.methodology-editorial-output span {
+.methodology-output span {
     color: #9aa5b3;
     font-family: var(--font-geist-mono);
     font-size: 9px;
-    font-weight: 650;
-    letter-spacing: 0.08em;
+    font-weight: 600;
+    letter-spacing: 0.065em;
+    text-transform: uppercase;
 }
 
-.methodology-editorial-output strong {
+.methodology-output strong {
     color: #35445a;
     font-size: 14px;
-    font-weight: 650;
-}
-
-.methodology-editorial-visual {
-    min-width: 0;
-}
-
-/* Shared visual language: hairline rules, open space, muted engineering palette. */
-.methodology-visual {
-    min-width: 0;
-    border: 1px solid #e2e7ed;
-    border-radius: 15px;
-    padding: 21px 22px 17px;
-    background:
-        linear-gradient(rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.86)),
-        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-    background-size: auto, 22px 22px, 22px 22px;
-}
-
-.methodology-visual-topline {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 19px;
-    color: #8e9aaa;
-    font-family: var(--font-geist-mono);
-    font-size: 8px;
-    font-weight: 650;
-    letter-spacing: 0.075em;
-}
-
-.methodology-audit-source {
-    display: flex;
-    min-width: 0;
-    align-items: center;
-    gap: 11px;
-    border-bottom: 1px solid #e8edf2;
-    padding: 0 0 15px;
-}
-
-.methodology-visual-icon,
-.methodology-pilot-symbol,
-.methodology-release-icon {
-    display: inline-flex;
-    flex: 0 0 auto;
-    align-items: center;
-    justify-content: center;
-    color: #65748a;
-}
-
-.methodology-visual-icon {
-    width: 35px;
-    height: 35px;
-    border: 1px solid #dfe5ed;
-    border-radius: 9px;
-    background: #ffffff;
-}
-
-.methodology-visual-icon--indigo {
-    border-color: #e1e4f7;
-    background: #f5f5fc;
-    color: #6864b2;
-}
-
-.methodology-audit-source > div,
-.methodology-audit-item > span,
-.methodology-pilot-node,
-.methodology-release-copy {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-}
-
-.methodology-audit-source strong {
-    color: #29374c;
-    font-size: 12px;
-    font-weight: 650;
-}
-
-.methodology-audit-source small,
-.methodology-audit-item small,
-.methodology-pilot-node small,
-.methodology-release-copy small {
-    margin-top: 3px;
-    color: #8995a5;
-    font-size: 10px;
-    line-height: 1.4;
-}
-
-.methodology-source-tag {
-    margin-left: auto;
-    border: 1px solid #e3e8ee;
-    border-radius: 4px;
-    padding: 5px 7px;
-    color: #8995a5;
-    font-family: var(--font-geist-mono);
-    font-size: 7px;
-    letter-spacing: 0.055em;
-}
-
-.methodology-audit-connector {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 13px 0 10px;
-    color: #9aa5b3;
-    font-family: var(--font-geist-mono);
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 0.07em;
-}
-
-.methodology-audit-connector span:first-child,
-.methodology-audit-connector span:last-child {
-    width: 14px;
-    height: 1px;
-    background: #d9e0e8;
-}
-
-.methodology-audit-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-}
-
-.methodology-audit-item {
-    display: flex;
-    min-width: 0;
-    min-height: 57px;
-    align-items: center;
-    gap: 10px;
-    border: 1px solid #e4e9ef;
-    border-radius: 8px;
-    padding: 9px 11px;
-    background: rgba(255, 255, 255, 0.86);
-    color: #718099;
-}
-
-.methodology-audit-item strong {
-    color: #3a485d;
-    font-size: 10px;
-    font-weight: 650;
-    line-height: 1.3;
-}
-
-.methodology-visual-foot {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 16px;
-    border-top: 1px solid #e8edf2;
-    padding-top: 12px;
-    color: #8f9bab;
-    font-family: var(--font-geist-mono);
-    font-size: 8px;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-}
-
-.methodology-visual-foot svg {
-    color: #9ca8b7;
-}
-
-.methodology-visual-foot strong {
-    color: #526178;
-    font-family: var(--font-geist-sans);
-    font-size: 10px;
-    font-weight: 650;
-    letter-spacing: 0;
-}
-
-/* Pilot: three steps connected across a real workflow. */
-.methodology-pilot-flow {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1.12fr) 22px minmax(0, 1fr);
-    align-items: center;
-    gap: 5px;
-    padding: 10px 0 17px;
-}
-
-.methodology-pilot-node {
-    display: flex;
-    min-height: 112px;
-    align-items: flex-start;
-    justify-content: center;
-    border: 1px solid #e3e8ef;
-    border-radius: 9px;
-    padding: 12px 10px;
-    background: rgba(255, 255, 255, 0.9);
-}
-
-.methodology-pilot-node--agent {
-    border-color: #dcdff2;
-    background: #f8f8fd;
-}
-
-.methodology-pilot-symbol {
-    width: 28px;
-    height: 28px;
-    margin-bottom: 9px;
-    border: 1px solid #e3e8ef;
-    border-radius: 7px;
-    background: #ffffff;
-    color: #687b99;
-}
-
-.methodology-pilot-node--agent .methodology-pilot-symbol {
-    border-color: #e1e3f4;
-    color: #6c69b7;
-}
-
-.methodology-pilot-node strong {
-    color: #344258;
-    font-size: 10px;
     font-weight: 650;
     line-height: 1.35;
 }
 
-.methodology-pilot-arrow {
-    color: #aab4c1;
-}
-
-.methodology-pilot-context {
-    border-top: 1px solid #e8edf2;
-    padding-top: 13px;
-}
-
-.methodology-context-label {
-    color: #9aa5b3;
-    font-family: var(--font-geist-mono);
-    font-size: 8px;
-    font-weight: 650;
-    letter-spacing: 0.06em;
-}
-
-.methodology-context-items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 18px;
-    margin-top: 9px;
-}
-
-.methodology-context-items span {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #66758a;
-    font-size: 10px;
-    font-weight: 550;
-}
-
-.methodology-context-items svg {
-    color: #8492a6;
-}
-
-/* Scale: a release-readiness checklist, rather than another three-node diagram. */
-.methodology-release-list {
-    display: flex;
-    flex-direction: column;
-}
-
-.methodology-release-step {
-    display: flex;
-    min-width: 0;
-    min-height: 51px;
-    align-items: center;
-    gap: 12px;
-    border-bottom: 1px solid #e9edf2;
-}
-
-.methodology-release-step:last-child {
-    border-bottom: 0;
-}
-
-.methodology-release-index {
-    width: 21px;
-    flex: 0 0 21px;
-    color: #a7b1bf;
-    font-family: var(--font-geist-mono);
-    font-size: 9px;
-}
-
-.methodology-release-icon {
-    width: 29px;
-    height: 29px;
-    border: 1px solid #e3e8ef;
-    border-radius: 7px;
-    background: #ffffff;
-    color: #718098;
-}
-
-.methodology-release-copy strong {
-    color: #39475c;
-    font-size: 10px;
-    font-weight: 650;
-    line-height: 1.3;
-}
-
-.methodology-release-copy small {
-    margin-top: 2px;
-    font-size: 9px;
-}
-
-.methodology-release-check {
-    display: inline-flex;
-    width: 22px;
-    height: 22px;
-    flex: 0 0 22px;
-    align-items: center;
-    justify-content: center;
-    margin-left: auto;
-    border-radius: 50%;
-    background: #edf7f4;
-    color: #348a78;
-}
-
-@media (max-width: 1000px) {
-    .methodology-editorial-row {
-        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-        gap: 28px;
-        padding: 32px 0;
+@media (max-width: 1100px) {
+    .methodology-stage {
+        padding: 24px 22px;
     }
 
-    .methodology-visual {
-        padding: 18px 17px 15px;
+    .methodology-stage-head {
+        gap: 8px;
+        margin-bottom: 23px;
     }
 
-    .methodology-pilot-flow {
-        grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1.12fr) 16px minmax(0, 1fr);
-        gap: 3px;
+    .methodology-stage-number {
+        font-size: 23px;
     }
 
-    .methodology-pilot-node {
-        padding-inline: 8px;
+    .methodology-stage-phase {
+        font-size: 8px;
+    }
+
+    .methodology-stage h3 {
+        font-size: 19px;
+    }
+
+    .methodology-stage > p {
+        font-size: 13px;
     }
 }
 
 @media (max-width: 700px) {
-    .methodology-editorial-row {
+    .methodology-pathway {
         grid-template-columns: minmax(0, 1fr);
-        gap: 22px;
-        padding: 27px 0;
+        border-radius: 17px;
     }
 
-    .methodology-editorial-kicker {
-        margin-bottom: 15px;
+    .methodology-stage {
+        padding: 23px 21px 21px;
     }
 
-    .methodology-editorial-copy h3 {
-        font-size: 23px;
+    .methodology-stage:not(:last-child)::after {
+        top: auto;
+        right: 21px;
+        bottom: 0;
+        left: 21px;
+        width: auto;
+        height: 1px;
     }
 
-    .methodology-editorial-copy > p {
-        font-size: 14px;
-        line-height: 1.7;
+    .methodology-stage-head {
+        margin-bottom: 18px;
     }
 
-    .methodology-editorial-output {
-        margin-top: 18px;
-    }
-
-    .methodology-visual {
-        padding: 17px 15px 14px;
-    }
-
-    .methodology-visual-topline {
-        font-size: 7px;
-    }
-}
-
-@media (max-width: 430px) {
-    .methodology-pilot-flow {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 7px;
-    }
-
-    .methodology-pilot-node {
-        min-height: 0;
-        flex-direction: row;
-        align-items: center;
-        gap: 10px;
-        padding: 9px;
-    }
-
-    .methodology-pilot-symbol {
-        margin: 0;
-    }
-
-    .methodology-pilot-arrow {
-        justify-self: center;
-        transform: rotate(90deg);
-    }
-
-    .methodology-audit-item {
-        gap: 7px;
-        padding-inline: 8px;
-    }
-
-    .methodology-audit-item strong {
+    .methodology-stage-phase {
         font-size: 9px;
     }
 
-    .methodology-audit-item small {
-        font-size: 8px;
+    .methodology-stage h3 {
+        font-size: 20px;
     }
 
-    .methodology-context-items {
-        gap: 8px 12px;
+    .methodology-output {
+        margin-top: 17px;
     }
 }
