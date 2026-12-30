@@ -373,7 +373,29 @@ button {
     min-height: 286px;
     align-items: center;
     justify-content: center;
+    border: 0;
+    border-radius: 14px;
     padding: 18px;
+    background: transparent;
+}
+
+.capability-diagram--servicenow::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.075) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.075) 1px, transparent 1px);
+    background-size: 24px 24px;
+    content: "";
+    pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 34%, rgba(0, 0, 0, 0.72) 62%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 34%, rgba(0, 0, 0, 0.72) 62%, transparent 100%);
+}
+
+.capability-diagram--servicenow .capability-enterprise-flow {
+    position: relative;
+    z-index: 1;
 }
 
 .capability-enterprise-flow {
@@ -561,9 +583,9 @@ button {
     color: #0d9488;
 }
 .capability-work-icon--model-training {
-    background: #f5f3ff;
-    border-color: #e9e2ff;
-    color: #7562b4;
+    background: #fbf1ed;
+    border-color: #efd9d0;
+    color: #b66d55;
 }
 
 .capability-work-card h3 {
@@ -724,34 +746,39 @@ button {
     animation: capability-harvest-scan 2.2s ease-in-out infinite;
 }
 
-/* Language model training: connected nodes converge on the model. */
+/* Language model training: a quiet learning pulse, distinct from workflow motion. */
 .model-indicator {
     position: relative;
     display: inline-flex;
     width: 34px;
     height: 22px;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
 }
-.model-indicator i {
+
+.model-indicator::before,
+.model-indicator::after {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border: 1.4px solid rgba(182, 109, 85, 0.72);
+    border-radius: 50%;
+    content: "";
+    animation: capability-training-ripple 2.4s ease-out infinite;
+}
+
+.model-indicator::after {
+    animation-delay: 1.2s;
+}
+
+.model-core {
     position: relative;
     z-index: 1;
-    width: 7px;
-    height: 7px;
-    border: 1.5px solid #9584ca;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
-    background: #f5f3ff;
-    animation: capability-model-node 1.8s ease-in-out infinite;
-}
-.model-indicator i:nth-of-type(2) { animation-delay: 0.3s; }
-.model-indicator i:nth-of-type(3) { animation-delay: 0.6s; }
-.model-link {
-    position: absolute;
-    top: 50%;
-    left: 4px;
-    right: 4px;
-    height: 1px;
-    background: #d5c9f0;
+    background: #b66d55;
+    box-shadow: 0 0 0 3px rgba(182, 109, 85, 0.11);
 }
 
 @keyframes capability-harvest-scan {
@@ -760,9 +787,9 @@ button {
     85% { opacity: 1; }
     100% { left: 110%; opacity: 0; }
 }
-@keyframes capability-model-node {
-    0%, 100% { transform: scale(0.88); background: #f5f3ff; opacity: 0.62; }
-    50% { transform: scale(1.15); background: #9584ca; opacity: 1; }
+@keyframes capability-training-ripple {
+    0% { transform: scale(0.62); opacity: 0.75; }
+    85%, 100% { transform: scale(2.05); opacity: 0; }
 }
 
 /* Platform: three staggered layers gently pulse. */
@@ -821,7 +848,8 @@ button {
     .voice-bar,
     .stack-bar,
     .harvest-indicator::after,
-    .model-indicator i {
+    .model-indicator::before,
+    .model-indicator::after {
         animation: none !important;
     }
 }

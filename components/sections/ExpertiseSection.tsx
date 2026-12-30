@@ -2,6 +2,7 @@
 
 import Container from "@/components/layout/Container";
 import SectionHeader from "./SectionHeader";
+import { BrainCircuit } from "lucide-react";
 function AgenticDiagram() {
     return (
         <div className="capability-diagram capability-diagram--agentic">
@@ -190,13 +191,7 @@ function WorkAreaIcon({ id }: { id: string }) {
                 </svg>
             )}
             {id === "model-training" && (
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="5" r="2" />
-                    <circle cx="5" cy="18" r="2" />
-                    <circle cx="19" cy="18" r="2" />
-                    <circle cx="12" cy="13" r="2" />
-                    <path d="M11 7 6 16M13 7l5 9M7 18h10M12 7v4" />
-                </svg>
+                <BrainCircuit size={19} strokeWidth={1.8} />
             )}
         </div>
     );
@@ -251,8 +246,7 @@ function WorkAreaIndicator({ id }: { id: string }) {
     if (id === "model-training") {
         return (
             <div className="model-indicator" aria-hidden="true">
-                <span className="model-link" />
-                <i /><i /><i />
+                <span className="model-core" />
             </div>
         );
     }
