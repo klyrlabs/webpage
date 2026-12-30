@@ -1,3 +1,20 @@
+import Image from "next/image";
 import Container from "@/components/layout/Container";
-function FlowingWave(){return <svg className="hero-wave" viewBox="0 0 1040 700" fill="none" aria-hidden="true"><defs><linearGradient id="waveTerracotta" x1="230" y1="210" x2="850" y2="440" gradientUnits="userSpaceOnUse"><stop stopColor="#E8A17E" stopOpacity=".16"/><stop offset=".42" stopColor="#C9785D" stopOpacity=".78"/><stop offset="1" stopColor="#D99A7C" stopOpacity=".28"/></linearGradient><linearGradient id="waveIndigo" x1="400" y1="210" x2="1020" y2="590" gradientUnits="userSpaceOnUse"><stop stopColor="#AAB6D0" stopOpacity=".24"/><stop offset=".48" stopColor="#59699A" stopOpacity=".82"/><stop offset="1" stopColor="#9BAFC0" stopOpacity=".2"/></linearGradient><linearGradient id="waveMint" x1="280" y1="370" x2="1000" y2="680" gradientUnits="userSpaceOnUse"><stop stopColor="#C8D9CB" stopOpacity=".15"/><stop offset=".55" stopColor="#8FB8A8" stopOpacity=".8"/><stop offset="1" stopColor="#B6D2C3" stopOpacity=".24"/></linearGradient><filter id="waveBlur" x="-15%" y="-15%" width="130%" height="140%"><feGaussianBlur stdDeviation="1.5"/></filter></defs><g filter="url(#waveBlur)"><path d="M45 515C235 520 280 430 420 330C545 241 638 286 744 176C834 82 900 45 1030 28V260C905 279 835 320 744 400C622 509 532 475 410 563C275 661 172 655 45 630V515Z" fill="url(#waveTerracotta)"/><path d="M190 610C345 542 424 435 548 329C668 227 759 274 859 212C929 168 982 166 1040 159V427C958 431 908 453 839 503C700 603 609 605 492 661C364 723 275 700 190 690V610Z" fill="url(#waveIndigo)"/><path d="M305 663C430 584 514 503 633 444C755 384 824 432 922 381C975 353 1010 348 1040 350V560C970 558 918 589 854 625C731 695 625 710 515 726H305V663Z" fill="url(#waveMint)"/></g><path d="M42 516C232 521 281 430 421 330C546 241 639 286 745 176C836 82 901 45 1030 28" stroke="#F4C5A9" strokeOpacity=".65" strokeWidth="2"/><path d="M190 610C345 542 424 435 548 329C668 227 759 274 859 212C929 168 982 166 1040 159" stroke="#B6C2D9" strokeOpacity=".68" strokeWidth="2"/><path d="M305 663C430 584 514 503 633 444C755 384 824 432 922 381C975 353 1010 348 1040 350" stroke="#C3DCCF" strokeOpacity=".7" strokeWidth="2"/></svg>}
-export default function HeroSection(){return <section className="hero-shell pt-16 pb-20 lg:pt-20 lg:pb-24"><FlowingWave/><Container><div className="relative z-10 max-w-[610px]"><p className="eyebrow mb-7">AI Engineering Boutique</p><h1 className="text-[clamp(3.2rem,6.2vw,5.75rem)] font-semibold leading-[.98] tracking-[-.065em] text-[var(--foreground)]">Accelerating<br/>AI adoption.<br/>Engineering better<br/>software.</h1><p className="mt-7 max-w-[480px] text-[18px] leading-[1.55] text-[var(--muted)] md:text-[20px]">Modernizing software delivery and building platforms that scale.</p><div className="mt-8"><a href="/lab" className="primary-button">Explore Laboratory <span aria-hidden="true">↗</span></a></div></div></Container></section>}
+
+export default function HeroSection() {
+  return (
+    <section className="hero">
+      <Container className="hero">
+        <div className="hero-copy">
+          <p className="eyebrow">AI Engineering Boutique</p>
+          <h1 className="hero-title">Accelerating AI adoption.<br />Engineering better software.</h1>
+          <p className="hero-description">Modernizing software delivery and building platforms that scale.</p>
+          <div className="hero-action">
+            <a href="/lab" className="primary-button">Explore Laboratory <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <Image src="/klyr-flowing-wave.svg" alt="" aria-hidden="true" width={1200} height={760} priority className="hero-art" />
+      </Container>
+    </section>
+  );
+}
