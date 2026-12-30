@@ -1,12 +1,8 @@
 type Props = {
-    children: React.ReactNode;
-    className?: string;
+  children: React.ReactNode;
+  className?: string;
 };
 
 export default function Container({ children, className = "" }: Props) {
-    return (
-        <div className={`mx-auto w-full max-w-9xl px-6 lg:px-10 ${className}`}>
-            {children}
-        </div>
-    );
+  return <div className={`page-container ${className}`}>{children}</div>;
 }
