@@ -43,7 +43,7 @@ const stages: DeliveryStage[] = [
 
 export default function MethodologySection() {
     return (
-        <section id="methodology" className="py-12 lg:py-20">
+        <section id="methodology" className="methodology-section py-12 lg:py-20">
             <Container>
                 <SectionHeader
                     eyebrow="Delivery Methodology"
@@ -63,7 +63,7 @@ export default function MethodologySection() {
                         return (
                             <article className="methodology-stage" key={stage.number}>
                                 <div className="methodology-stage-head">
-                                    <span className="section-eyebrow-pill methodology-stage-label">
+                                    <span className="methodology-stage-label">
                                         {stage.number} / {stage.phase}
                                     </span>
                                     <Icon className="methodology-stage-icon" size={20} strokeWidth={1.7} />
