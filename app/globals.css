@@ -98,6 +98,24 @@ button {
     filter: blur(90px);
 }
 
+
+.hero-art-wrap {
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-wave {
+    object-fit: cover;
+    object-position: center 28%;
+    opacity: 0.25;
+}
+
+@media (max-width: 768px) {
+    .hero-wave {
+        object-position: center top;
+    }
+}
+
 /* Shared typography */
 .section {
     padding: 110px 0;

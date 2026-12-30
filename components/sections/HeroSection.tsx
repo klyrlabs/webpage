@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Button from "@/components/ui/Button";
 import Container from "@/components/layout/Container";
 
@@ -6,9 +7,15 @@ export default function HeroSection() {
         <section className="py-8 lg:py-20">
             <Container>
                 <div className="hero-panel relative overflow-hidden rounded-[24px] px-8 py-16 backdrop-blur-2xl backdrop-saturate-[160%] lg:px-16 lg:py-20">
-                    {/* Soft atmospheric highlight */}
-                    <div className="absolute inset-0 overflow-hidden rounded-[24px]">
-                        <div className="hero-glow absolute -right-32 -top-32 h-[420px] w-[420px] rounded-full" />
+                    <div className="hero-art-wrap absolute inset-0 overflow-hidden rounded-[24px]" aria-hidden="true">
+                        <Image
+                            src="/klyr-1-wave.png"
+                            alt=""
+                            fill
+                            priority
+                            sizes="(max-width: 768px) 100vw, 1280px"
+                            className="hero-wave"
+                        />
                     </div>
 
                     <div className="relative z-10 max-w-3xl">
