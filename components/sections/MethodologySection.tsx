@@ -46,7 +46,7 @@ export default function MethodologySection() {
         <section id="methodology" className="py-12 lg:py-20">
             <Container>
                 <SectionHeader
-                    eyebrow="03 / Delivery Methodology"
+                    eyebrow="Delivery Methodology"
                     title={
                         <>
                             De-risked execution from{" "}
@@ -63,8 +63,9 @@ export default function MethodologySection() {
                         return (
                             <article className="methodology-stage" key={stage.number}>
                                 <div className="methodology-stage-head">
-                                    <span className="methodology-stage-number">{stage.number}</span>
-                                    <span className="methodology-stage-phase">{stage.phase}</span>
+                                    <span className="section-eyebrow-pill methodology-stage-label">
+                                        {stage.number} / {stage.phase}
+                                    </span>
                                     <Icon className="methodology-stage-icon" size={20} strokeWidth={1.7} />
                                 </div>
 

@@ -1117,24 +1117,10 @@ button {
     margin-bottom: 29px;
 }
 
-.methodology-stage-number {
-    flex: 0 0 auto;
-    color: #c3cbd6;
-    font-family: var(--font-geist-mono);
-    font-size: 26px;
-    font-weight: 550;
-    letter-spacing: -0.075em;
-    line-height: 1;
-}
-
-.methodology-stage-phase {
-    min-width: 0;
-    color: #8793a3;
-    font-family: var(--font-geist-mono);
-    font-size: 9px;
-    font-weight: 650;
-    letter-spacing: 0.075em;
-    line-height: 1.5;
+.methodology-stage-label {
+    max-width: calc(100% - 30px);
+    white-space: normal;
+    letter-spacing: 0.1em;
 }
 
 .methodology-stage-icon {
@@ -1198,14 +1184,6 @@ button {
         margin-bottom: 23px;
     }
 
-    .methodology-stage-number {
-        font-size: 23px;
-    }
-
-    .methodology-stage-phase {
-        font-size: 8px;
-    }
-
     .methodology-stage h3 {
         font-size: 19px;
     }
@@ -1236,10 +1214,6 @@ button {
 
     .methodology-stage-head {
         margin-bottom: 18px;
-    }
-
-    .methodology-stage-phase {
-        font-size: 9px;
     }
 
     .methodology-stage h3 {
