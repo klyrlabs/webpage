@@ -19,9 +19,9 @@ export default function HeroSection() {
                     </div>
 
                     <div className="relative z-10 max-w-3xl">
-                        <p className="eyebrow mb-6 font-mono text-sm font-medium tracking-[0.2em]">
+                        <span className="section-eyebrow-pill mb-6">
                             AI Engineering Boutique
-                        </p>
+                        </span>
 
                         <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-[-0.04em] text-[var(--foreground)] md:text-5xl lg:text-6xl">
                             Accelerating AI adoption.

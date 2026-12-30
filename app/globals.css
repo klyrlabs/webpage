@@ -272,3 +272,12 @@ button {
         animation-iteration-count: 1 !important;
     }
 }
+
+
+/* Top announcement strip: pastel tones drawn from the KLYR wave artwork */
+.announcement-bar {
+    background:
+        radial-gradient(ellipse at 16% 50%, rgba(190, 166, 220, 0.24), transparent 38%),
+        radial-gradient(ellipse at 82% 45%, rgba(239, 183, 151, 0.24), transparent 42%),
+        linear-gradient(108deg, #eee7f3 0%, #e7edf6 46%, #f3e6de 100%);
+}
