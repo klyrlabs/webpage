@@ -61,41 +61,43 @@ const serviceNowCapabilities = [
 function ServiceNowDiagram() {
     return (
         <div className="capability-diagram capability-diagram--servicenow">
-            <svg className="capability-diagram-connectors capability-diagram-connectors--servicenow" viewBox="0 0 640 240" preserveAspectRatio="none" fill="none" aria-hidden="true">
-                <path d="M98 120H112" stroke="#B8C8C9" strokeWidth="1.5" />
-                <path d="M228 120C246 120 246 37 264 37" stroke="#B8C8C9" strokeWidth="1.4" />
-                <path d="M228 120C246 120 246 87 264 87" stroke="#B8C8C9" strokeWidth="1.4" />
-                <path d="M228 120C246 120 246 137 264 137" stroke="#B8C8C9" strokeWidth="1.4" />
-                <path d="M228 120C246 120 246 187 264 187" stroke="#B8C8C9" strokeWidth="1.4" />
-                <circle cx="228" cy="120" r="3.5" fill="#0D9488" />
-                <circle cx="264" cy="37" r="2.5" fill="#0D9488" />
-                <circle cx="264" cy="87" r="2.5" fill="#0284C7" />
-                <circle cx="264" cy="137" r="2.5" fill="#4F46E5" />
-                <circle cx="264" cy="187" r="2.5" fill="#64748B" />
-            </svg>
+            <div className="capability-platform-flow">
+                <svg className="capability-diagram-connectors capability-diagram-connectors--servicenow" viewBox="0 0 590 212" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                    <path d="M98 106H112" stroke="#B8C8C9" strokeWidth="1.5" />
+                    <path d="M228 106C234 106 234 21 242 21" stroke="#B8C8C9" strokeWidth="1.4" />
+                    <path d="M228 106C234 106 234 71 242 71" stroke="#B8C8C9" strokeWidth="1.4" />
+                    <path d="M228 106C234 106 234 121 242 121" stroke="#B8C8C9" strokeWidth="1.4" />
+                    <path d="M228 106C234 106 234 171 242 171" stroke="#B8C8C9" strokeWidth="1.4" />
+                    <circle cx="228" cy="106" r="3.5" fill="#0D9488" />
+                    <circle cx="242" cy="21" r="2.5" fill="#0D9488" />
+                    <circle cx="242" cy="71" r="2.5" fill="#0284C7" />
+                    <circle cx="242" cy="121" r="2.5" fill="#4F46E5" />
+                    <circle cx="242" cy="171" r="2.5" fill="#64748B" />
+                </svg>
 
-            <div className="capability-platform-core">
-                <Layers3 size={23} strokeWidth={1.65} />
-                <strong>ServiceNow</strong>
-                <span>PLATFORM CORE</span>
-            </div>
+                <div className="capability-platform-core">
+                    <Layers3 size={23} strokeWidth={1.65} />
+                    <strong>ServiceNow</strong>
+                    <span>PLATFORM CORE</span>
+                </div>
 
-            <div className="capability-klyr-service">
-                <Workflow size={22} strokeWidth={1.65} />
-                <strong>KLYR Labs Service</strong>
-                <span>SERVICE LAYER</span>
-            </div>
+                <div className="capability-klyr-service">
+                    <Workflow size={22} strokeWidth={1.65} />
+                    <strong>KLYR Labs Service</strong>
+                    <span>SERVICE LAYER</span>
+                </div>
 
-            <div className="capability-platform-rows">
-                {serviceNowCapabilities.map((item) => (
-                    <div className="capability-platform-row" key={item.title}>
-                        <span className={"capability-platform-row-dot capability-platform-row-dot--" + item.color} />
-                        <div className="capability-platform-row-copy">
-                            <strong>{item.title}</strong>
-                            <span>{item.detail}</span>
+                <div className="capability-platform-rows">
+                    {serviceNowCapabilities.map((item) => (
+                        <div className="capability-platform-row" key={item.title}>
+                            <span className={"capability-platform-row-dot capability-platform-row-dot--" + item.color} />
+                            <div className="capability-platform-row-copy">
+                                <strong>{item.title}</strong>
+                                <span>{item.detail}</span>
+                            </div>
                         </div>
-                    </div>
-                ))}
+                    ))}
+                </div>
             </div>
         </div>
     );
