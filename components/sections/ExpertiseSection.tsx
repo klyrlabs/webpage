@@ -4,7 +4,6 @@ import Container from "@/components/layout/Container";
 import SectionHeader from "./SectionHeader";
 import {
     BrainCircuit,
-    Layers3,
     Workflow,
 } from "lucide-react";
 
@@ -65,13 +64,7 @@ const externalApiCapabilities = [
 ];
 
 function FlowBridge() {
-    return (
-        <div className="capability-flow-bridge" aria-hidden="true">
-            <svg viewBox="0 0 64 24" fill="none">
-                <path d="M3 12H61M3 12L9 6M3 12L9 18M61 12L55 6M61 12L55 18" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-        </div>
-    );
+    return <div className="capability-flow-bridge" aria-hidden="true" />;
 }
 
 function ServiceNowDiagram() {
@@ -95,9 +88,7 @@ function ServiceNowDiagram() {
                 <FlowBridge />
 
                 <div className="capability-klyr-service capability-klyr-service--central">
-                    <Workflow size={24} strokeWidth={1.65} />
                     <strong>KLYR Services</strong>
-                    <span>INTEGRATION LAYER</span>
                 </div>
 
                 <FlowBridge />
