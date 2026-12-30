@@ -48,6 +48,7 @@ const PALETTES: Record<KlyrOrbPaletteName, KlyrOrbPalette> = {
 
 type KlyrOrbProps = {
     size?: number | string;
+    animated?: boolean;
     mode?: KlyrOrbMode;
     palette?: KlyrOrbPaletteName | KlyrOrbPalette;
     audioLevel?: number;
@@ -107,6 +108,7 @@ function createNoiseTexture() {
  */
 export default function KlyrOrb({
     size = 240,
+    animated = true,
     mode = "idle",
     palette = "ember",
     audioLevel = 0,
@@ -140,7 +142,7 @@ export default function KlyrOrb({
         let time = 0;
         let frameId = 0;
         let isVisible = true;
-        let isReducedMotion = window.matchMedia(
+        let isReducedMotion = !animated || window.matchMedia(
             "(prefers-reduced-motion: reduce)",
         ).matches;
 
@@ -437,7 +439,7 @@ export default function KlyrOrb({
             "(prefers-reduced-motion: reduce)",
         );
         const handleMotionPreference = (event: MediaQueryListEvent) => {
-            isReducedMotion = event.matches;
+            isReducedMotion = !animated || event.matches;
             if (isReducedMotion) {
                 stopAnimation();
                 draw();
@@ -476,7 +478,7 @@ export default function KlyrOrb({
             document.removeEventListener("visibilitychange", handleVisibilityChange);
             motionPreference.removeEventListener("change", handleMotionPreference);
         };
-    }, []);
+    }, [animated]);
 
     const orbStyle = {
         width: typeof size === "number" ? `${size}px` : size,

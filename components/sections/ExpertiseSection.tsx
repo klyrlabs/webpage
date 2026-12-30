@@ -2,240 +2,105 @@
 
 import Container from "@/components/layout/Container";
 import SectionHeader from "./SectionHeader";
+import KlyrOrb from "@/components/ui/KlyrOrb";
 
-type VisualKind =
-    | "agentic"
-    | "agents"
-    | "platform"
-    | "now-assist"
-    | "banking"
-    | "voice"
-    | "engineering";
-
-type Capability = {
-    id: string;
-    domain: string;
-    meta: string;
-    title: string;
-    description: string;
-    visual: VisualKind;
-    span: "wide" | "narrow" | "full";
-};
-
-const capabilities: Capability[] = [
-    {
-        id: "agentic",
-        domain: "AGENTIC_AI",
-        meta: "GUARDRAILS: BUILT-IN",
-        title: "Agentic AI Architecture",
-        description:
-            "Production-ready systems that reason, coordinate tools and execute multi-step enterprise workflows within clear policy controls.",
-        visual: "agentic",
-        span: "wide",
-    },
-    {
-        id: "agents",
-        domain: "AUTOMATION",
-        meta: "HUMAN OVERSIGHT",
-        title: "AI Agents & Automation",
-        description:
-            "Purpose-built agents that take on repeatable work across enterprise systems, with approvals and hand-offs where needed.",
-        visual: "agents",
-        span: "narrow",
-    },
-    {
-        id: "platform",
-        domain: "PLATFORM_CORE",
-        meta: "UPGRADE-SAFE",
-        title: "ServiceNow Platform Engineering",
-        description:
-            "Upgrade-safe ITSM, CSM, HRSD and ITOM foundations, grounded in CMDB, CSDM and connected enterprise workflows.",
-        visual: "platform",
-        span: "narrow",
-    },
-    {
-        id: "now-assist",
-        domain: "NOW_ASSIST",
-        meta: "GOVERNED AI",
-        title: "ServiceNow AI & Now Assist",
-        description:
-            "Generative AI, intelligent search and agentic experiences that bring useful intelligence into ServiceNow workflows.",
-        visual: "now-assist",
-        span: "wide",
-    },
-    {
-        id: "banking",
-        domain: "FINANCIAL_SERVICES",
-        meta: "CONNECTED WORKFLOWS",
-        title: "AI for Banking & Financial Services",
-        description:
-            "Customer servicing and operational workflows that connect enterprise knowledge, documents and core banking systems.",
-        visual: "banking",
-        span: "narrow",
-    },
-    {
-        id: "voice",
-        domain: "VOICE_AI",
-        meta: "REAL-TIME EXPERIENCES",
-        title: "Voice AI for Travel & Hospitality",
-        description:
-            "Voice-first journeys for travel enquiries, reservations and itinerary changes, connected to the services behind them.",
-        visual: "voice",
-        span: "wide",
-    },
-    {
-        id: "engineering",
-        domain: "AIDLC_DELIVERY",
-        meta: "CI/CD + ATF",
-        title: "AI-Driven Engineering & Modernization",
-        description:
-            "Modern applications and delivery workflows shaped by sound architecture, automated testing and AI-assisted engineering.",
-        visual: "engineering",
-        span: "full",
-    },
+const agenticStages = [
+    { label: "CONTEXT", detail: "Enterprise knowledge" },
+    { label: "REASON", detail: "Plan & coordinate" },
+    { label: "GOVERN", detail: "Policy guardrails" },
+    { label: "EXECUTE", detail: "Tools & actions" },
 ];
 
-function MiniStep({
-    label,
-    value,
-    accent = false,
+const serviceNowStages = [
+    { label: "KNOWLEDGE", detail: "Connected content" },
+    { label: "AI SEARCH", detail: "Find what matters" },
+    { label: "NOW ASSIST", detail: "Assist & generate" },
+    { label: "WORKFLOWS", detail: "Act in-platform" },
+];
+
+function ArchitectureLine({
+    stages,
 }: {
-    label: string;
-    value: string;
-    accent?: boolean;
+    stages: { label: string; detail: string }[];
 }) {
     return (
-        <div className={"capability-micro-step" + (accent ? " is-accent" : "")}>
-            <span>{label}</span>
-            <strong>{value}</strong>
+        <div className="capability-architecture-line">
+            {stages.map((stage, index) => (
+                <div className="capability-architecture-step" key={stage.label}>
+                    <span className="capability-architecture-dot" aria-hidden="true" />
+                    <span className="capability-architecture-label">{stage.label}</span>
+                    <strong>{stage.detail}</strong>
+                    {index < stages.length - 1 && (
+                        <span className="capability-architecture-connector" aria-hidden="true" />
+                    )}
+                </div>
+            ))}
         </div>
     );
 }
 
-function FlowArrow() {
-    return <span className="capability-micro-arrow" aria-hidden="true" />;
+function AutomationArtwork() {
+    return (
+        <div className="capability-small-art capability-small-art--automation" aria-hidden="true">
+            <svg viewBox="0 0 220 112" fill="none">
+                <path d="M34 57H92M128 57H185M110 20V57M110 57V94" stroke="white" strokeOpacity=".52" strokeWidth="1.4" />
+                <path d="M92 57L110 39L128 57L110 75L92 57Z" stroke="white" strokeOpacity=".8" strokeWidth="1.4" />
+                <circle cx="34" cy="57" r="13" fill="white" fillOpacity=".2" stroke="white" strokeOpacity=".8" />
+                <circle cx="185" cy="57" r="13" fill="white" fillOpacity=".2" stroke="white" strokeOpacity=".8" />
+                <circle cx="110" cy="20" r="8" fill="white" fillOpacity=".25" stroke="white" strokeOpacity=".72" />
+                <circle cx="110" cy="94" r="8" fill="white" fillOpacity=".25" stroke="white" strokeOpacity=".72" />
+                <circle cx="110" cy="57" r="5" fill="white" fillOpacity=".9" />
+            </svg>
+        </div>
+    );
 }
 
-function CapabilityArtwork({ kind }: { kind: VisualKind }) {
-    switch (kind) {
-        case "agentic":
-            return (
-                <div className="capability-microvisual capability-visual--agentic">
-                    <div className="capability-flow capability-flow--three">
-                        <MiniStep label="INPUT" value="Intent & context" />
-                        <FlowArrow />
-                        <MiniStep label="POLICY ENGINE" value="RBAC + guardrails" accent />
-                        <FlowArrow />
-                        <MiniStep label="EXECUTION" value="Tools & actions" />
-                    </div>
-                </div>
-            );
+function ResolutionArtwork() {
+    return (
+        <div className="capability-small-art capability-small-art--resolution" aria-hidden="true">
+            <span className="capability-resolution-ring capability-resolution-ring--outer" />
+            <span className="capability-resolution-ring capability-resolution-ring--middle" />
+            <span className="capability-resolution-ring capability-resolution-ring--inner" />
+            <span className="capability-resolution-core">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M5 12.5L9.4 17L19 7.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+            </span>
+        </div>
+    );
+}
 
-        case "agents":
-            return (
-                <div className="capability-microvisual capability-visual--agents">
-                    <div className="capability-flow capability-flow--three">
-                        <MiniStep label="01 / OBSERVE" value="Understand" />
-                        <FlowArrow />
-                        <MiniStep label="02 / DECIDE" value="Plan & route" accent />
-                        <FlowArrow />
-                        <MiniStep label="03 / ACT" value="Complete work" />
-                    </div>
-                    <p className="capability-visual-note">Approvals and human hand-offs when needed</p>
-                </div>
-            );
+function VoiceArtwork() {
+    const heights = [18, 26, 38, 24, 48, 31, 58, 35, 68, 44, 56, 30, 62, 38, 50, 26, 42, 21, 32, 16];
+    return (
+        <div className="capability-small-art capability-small-art--voice" aria-hidden="true">
+            {heights.map((height, index) => (
+                <span key={index} style={{ height: height + "px" }} />
+            ))}
+        </div>
+    );
+}
 
-        case "platform":
-            return (
-                <div className="capability-microvisual capability-visual--platform">
-                    <div className="capability-layer capability-layer--top">
-                        <span>EXPERIENCE</span>
-                        <strong>Portals · Workspaces</strong>
-                    </div>
-                    <div className="capability-layer">
-                        <span>WORKFLOWS</span>
-                        <strong>ITSM · CSM · HRSD</strong>
-                    </div>
-                    <div className="capability-layer">
-                        <span>DATA</span>
-                        <strong>CMDB · CSDM</strong>
-                    </div>
-                    <div className="capability-layer">
-                        <span>INTEGRATION</span>
-                        <strong>APIs · IntegrationHub</strong>
-                    </div>
-                </div>
-            );
-
-        case "now-assist":
-            return (
-                <div className="capability-microvisual capability-visual--now-assist">
-                    <div className="capability-flow capability-flow--three">
-                        <MiniStep label="DISCOVER" value="AI Search" />
-                        <FlowArrow />
-                        <MiniStep label="ASSIST" value="Now Assist" accent />
-                        <FlowArrow />
-                        <MiniStep label="EXECUTE" value="Skills & actions" />
-                    </div>
-                </div>
-            );
-
-        case "banking":
-            return (
-                <div className="capability-microvisual capability-visual--banking">
-                    <div className="capability-flow capability-flow--three">
-                        <MiniStep label="CUSTOMER" value="Intent" />
-                        <FlowArrow />
-                        <MiniStep label="CONTEXT" value="Knowledge + docs" accent />
-                        <FlowArrow />
-                        <MiniStep label="OPERATIONS" value="Service workflow" />
-                    </div>
-                    <p className="capability-visual-note">Connected to enterprise systems, with review built in</p>
-                </div>
-            );
-
-        case "voice":
-            return (
-                <div className="capability-microvisual capability-visual--voice">
-                    <div className="capability-voice-art" aria-hidden="true">
-                        {[10, 17, 25, 15, 32, 22, 39, 18, 28, 42, 24, 34, 16, 29, 19, 36, 23, 13, 27, 17, 9].map((height, index) => (
-                            <span key={index} style={{ height: height + "px" }} />
-                        ))}
-                    </div>
-                    <div className="capability-voice-flow">
-                        <span>SPEECH</span>
-                        <FlowArrow />
-                        <span>INTENT</span>
-                        <FlowArrow />
-                        <span>BOOKING / SUPPORT</span>
-                    </div>
-                </div>
-            );
-
-        case "engineering":
-            return (
-                <div className="capability-microvisual capability-visual--engineering">
-                    <div className="capability-engineering-flow">
-                        {[
-                            ["01", "SCAN"],
-                            ["02", "DESIGN"],
-                            ["03", "BUILD"],
-                            ["04", "VERIFY"],
-                            ["05", "RELEASE"],
-                        ].map(([number, label], index) => (
-                            <div className="capability-engineering-step" key={label}>
-                                <span>{number}</span>
-                                <strong>{label}</strong>
-                                {index < 4 && <i aria-hidden="true" />}
-                            </div>
-                        ))}
-                    </div>
-                    <p className="capability-visual-note">Code governance · Automated testing · Continuous delivery</p>
-                </div>
-            );
-        default:
-            return null;
-    }
+function SmallCapability({
+    id,
+    title,
+    description,
+    children,
+}: {
+    id: string;
+    title: string;
+    description: string;
+    children: React.ReactNode;
+}) {
+    return (
+        <article className={"capability-small-card capability-small-card--" + id}>
+            {children}
+            <div className="capability-small-copy">
+                <h3>{title}</h3>
+                <p>{description}</p>
+            </div>
+        </article>
+    );
 }
 
 export default function ExpertiseSection() {
@@ -246,41 +111,89 @@ export default function ExpertiseSection() {
                     eyebrow="Capabilities"
                     title={
                         <>
-                            End-to-end engineering for the{" "}
+                            Engineering intelligence for the{" "}
                             <span className="text-[var(--brand)]">AI era.</span>
                         </>
                     }
-                    description="From governed AI systems to upgrade-safe enterprise platforms, we design and engineer solutions built for real-world complexity."
+                    description="We architect the intelligence layer and engineer the experiences that bring it into everyday enterprise work."
                 />
 
-                <div className="capability-bento-grid">
-                    {capabilities.map((capability) => (
-                        <article
-                            key={capability.id}
-                            className={
-                                "capability-card capability-card--" +
-                                capability.id +
-                                " " +
-                                (capability.span === "wide"
-                                    ? "capability-card--wide"
-                                    : capability.span === "full"
-                                      ? "capability-card--full"
-                                      : "capability-card--narrow")
-                            }
-                        >
-                            <div className="capability-card-copy">
-                                <div className="capability-card-meta">
-                                    <span className="capability-domain">{capability.domain}</span>
-                                    <span className="capability-status">{capability.meta}</span>
-                                </div>
+                <div className="capability-feature-grid">
+                    <article className="capability-feature-card capability-feature-card--agentic">
+                        <div className="capability-feature-copy">
+                            <span className="capability-feature-kicker">AGENTIC AI</span>
+                            <h3>Agentic AI Architecture</h3>
+                            <p>
+                                Intelligent systems that reason, plan and use enterprise tools to
+                                complete multi-step workflows—with context, governance and human
+                                oversight built in.
+                            </p>
+                        </div>
 
-                                <h3>{capability.title}</h3>
-                                <p>{capability.description}</p>
-                            </div>
+                        <div className="capability-feature-visual capability-feature-visual--agentic">
+                            <div className="capability-visual-caption">FROM INTENT TO CONTROLLED ACTION</div>
+                            <ArchitectureLine stages={agenticStages} />
+                        </div>
+                    </article>
 
-                            <CapabilityArtwork kind={capability.visual} />
-                        </article>
-                    ))}
+                    <article className="capability-feature-card capability-feature-card--servicenow">
+                        <div className="capability-feature-copy">
+                            <span className="capability-feature-kicker">SERVICENOW AI</span>
+                            <h3>ServiceNow AI</h3>
+                            <p>
+                                Bring Now Assist, AI Search and intelligent agents into the
+                                workflows your teams already rely on—connecting enterprise
+                                knowledge to meaningful action.
+                            </p>
+                        </div>
+
+                        <div className="capability-feature-visual capability-feature-visual--servicenow">
+                            <div className="capability-visual-caption">INTELLIGENCE ACROSS THE PLATFORM</div>
+                            <ArchitectureLine stages={serviceNowStages} />
+                        </div>
+                    </article>
+                </div>
+
+                <div className="capability-small-grid">
+                    <SmallCapability
+                        id="automation"
+                        title="Automation"
+                        description="Agents that connect tools and carry repeatable work through to completion."
+                    >
+                        <AutomationArtwork />
+                    </SmallCapability>
+
+                    <SmallCapability
+                        id="resolution"
+                        title="Auto Resolution"
+                        description="Resolve common requests with intent, knowledge and workflow actions."
+                    >
+                        <ResolutionArtwork />
+                    </SmallCapability>
+
+                    <SmallCapability
+                        id="chat"
+                        title="Chat"
+                        description="Context-aware conversations grounded in enterprise knowledge and services."
+                    >
+                        <div className="capability-small-art capability-small-art--chat">
+                            <KlyrOrb
+                                size={104}
+                                palette="aurora"
+                                mode="idle"
+                                animated={false}
+                                label="KLYR AI chat orb"
+                            />
+                        </div>
+                    </SmallCapability>
+
+                    <SmallCapability
+                        id="voice"
+                        title="Voice"
+                        description="Natural voice journeys for enquiries, bookings and real-time support."
+                    >
+                        <VoiceArtwork />
+                    </SmallCapability>
                 </div>
             </Container>
         </section>
