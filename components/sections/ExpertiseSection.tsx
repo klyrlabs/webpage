@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Container from "@/components/layout/Container";
 import SectionHeader from "./SectionHeader";
 import {
@@ -27,16 +26,23 @@ function AiDiamondStar({ size = 24 }: { size?: number }) {
     );
 }
 
-function ServiceNowMark({ size = 24 }: { size?: number }) {
+function ExpertProgrammerMark({ size = 24 }: { size?: number }) {
     return (
-        <Image
-            src="/servicenow-mark.svg"
-            alt=""
-            aria-hidden="true"
+        <svg
+            viewBox="0 0 24 24"
             width={size}
             height={size}
-            className="object-contain"
-        />
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            <rect x="3.5" y="4" width="17" height="13" rx="2" />
+            <path d="m9 8-2.5 2.5L9 13M15 8l2.5 2.5L15 13M13.5 7.5l-3 6" />
+            <path d="M8 21h8M12 17v4" />
+        </svg>
     );
 }
 
@@ -54,7 +60,7 @@ const expertise = [
             "Modern architectures, cloud-native platforms, and engineering excellence.",
     },
     {
-        icon: ServiceNowMark,
+        icon: ExpertProgrammerMark,
         title: "ServiceNow Specialists",
         description:
             "Implementations, customizations, migrations, and AI-powered workflows.",
