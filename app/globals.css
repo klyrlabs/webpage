@@ -185,425 +185,597 @@ button {
     background: #9397a033;
 }
 
-/* Capabilities: abstract feature visuals and concise What We Do cards */
+/* Capabilities: clean static bento system */
 .capability-feature-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
 }
 
 .capability-feature-card {
     display: flex;
     min-width: 0;
-    min-height: 432px;
+    min-height: 466px;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 22px;
-    overflow: hidden;
-    border: 1px solid rgba(23, 34, 56, 0.06);
-    border-radius: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
     padding: 30px;
-    background: #fff;
-    box-shadow: none;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035);
 }
 
-.capability-feature-card--agentic {
-    background:
-        radial-gradient(ellipse at 82% 16%, rgba(145, 128, 195, 0.055), transparent 45%),
-        linear-gradient(145deg, #ffffff 0%, #fdfcff 100%);
+.capability-card-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 25px;
 }
 
-.capability-feature-card--servicenow {
-    background:
-        radial-gradient(ellipse at 88% 12%, rgba(111, 160, 166, 0.06), transparent 45%),
-        linear-gradient(145deg, #ffffff 0%, #fcfdfd 100%);
+.capability-card-kicker {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    min-height: 27px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 4px 10px;
+    background: #f1f5f9;
+    color: #46556b;
+    font-family: var(--font-geist-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.capability-card-meta {
+    color: #94a3b8;
+    font-family: var(--font-geist-mono);
+    font-size: 9px;
+    font-weight: 550;
+    letter-spacing: 0.06em;
+    text-align: right;
 }
 
 .capability-feature-copy {
-    max-width: 640px;
-}
-
-.capability-feature-kicker {
-    display: inline-block;
-    margin-bottom: 15px;
-    color: #8390a0;
-    font-family: var(--font-geist-mono);
-    font-size: 10px;
-    font-weight: 650;
-    letter-spacing: 0.12em;
+    max-width: 650px;
 }
 
 .capability-feature-copy h3 {
     margin: 0 0 11px;
-    color: var(--foreground);
-    font-size: clamp(25px, 2.4vw, 31px);
+    color: #172238;
+    font-size: clamp(23px, 2vw, 26px);
     font-weight: 680;
-    line-height: 1.13;
-    letter-spacing: -0.04em;
+    line-height: 1.18;
+    letter-spacing: -0.035em;
 }
 
 .capability-feature-copy p {
     max-width: 570px;
     margin: 0;
-    color: var(--muted);
+    color: #596579;
     font-size: 15px;
-    line-height: 1.72;
+    line-height: 1.66;
 }
 
-/* The artwork is part of the feature card, not another nested card. */
-.capability-feature-art {
+/* Static diagram canvas, adapted from the supplied HTML reference. */
+.capability-diagram {
     position: relative;
-    display: flex;
+    display: grid;
     min-width: 0;
-    min-height: 204px;
-    align-items: center;
-    justify-content: center;
+    min-height: 222px;
+    margin-top: auto;
     overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background-color: #f8fafc;
+    background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.095) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.095) 1px, transparent 1px);
+    background-size: 24px 24px;
     isolation: isolate;
-    border-radius: 16px;
 }
 
-.capability-feature-art--agentic {
-    color: #7468aa;
-    background:
-        radial-gradient(ellipse at 52% 50%, rgba(156, 139, 216, 0.12), transparent 43%),
-        radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.82), transparent 72%);
-}
-
-.capability-feature-art--servicenow {
-    color: #5f8c91;
-    background:
-        radial-gradient(ellipse at 34% 50%, rgba(111, 173, 180, 0.15), transparent 45%),
-        radial-gradient(ellipse at 40% 50%, rgba(255, 255, 255, 0.84), transparent 72%);
-}
-
-.capability-art-orbit {
+.capability-diagram-connectors {
     position: absolute;
-    display: block;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    opacity: 0.14;
-    pointer-events: none;
-}
-
-.capability-art-orbit--one {
-    width: 202px;
-    height: 202px;
-}
-.capability-art-orbit--two {
-    width: 258px;
-    height: 258px;
-    opacity: 0.1;
-}
-.capability-art-orbit--three {
-    width: 316px;
-    height: 316px;
-    opacity: 0.065;
-}
-.capability-art-orbit--servicenow-one {
-    left: 16%;
-    width: 180px;
-    height: 180px;
-}
-.capability-art-orbit--servicenow-two {
-    left: 16%;
-    width: 246px;
-    height: 246px;
-    opacity: 0.09;
-}
-
-.capability-agentic-orb {
-    position: relative;
-    z-index: 1;
-    flex: 0 0 auto;
-    filter: saturate(0.82);
-}
-
-.capability-art-connector {
-    position: absolute;
-    z-index: 1;
+    z-index: 0;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
 }
-.capability-art-connector--agentic {
-    color: #7468aa;
-}
-.capability-art-connector--servicenow {
-    color: #5f8c91;
+
+.capability-diagram--agentic {
+    grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 10px 12px;
+    padding: 18px;
 }
 
-.capability-art-callout {
-    position: absolute;
+.capability-agent-node {
+    position: relative;
     z-index: 2;
     display: inline-flex;
-    min-height: 31px;
+    min-width: 0;
+    min-height: 40px;
     align-items: center;
     gap: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.92);
+    border: 1px solid #e2e8f0;
     border-radius: 999px;
-    padding: 0 11px;
-    background: rgba(255, 255, 255, 0.76);
-    color: #5f6980;
-    font-size: 10px;
-    font-weight: 620;
-    letter-spacing: 0.005em;
-    box-shadow: 0 4px 18px rgba(35, 44, 65, 0.035);
-    backdrop-filter: blur(10px);
+    padding: 7px 11px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.035);
 }
-.capability-art-callout-dot {
-    width: 6px;
-    height: 6px;
-    flex: 0 0 6px;
+
+.capability-agent-node--context {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+}
+.capability-agent-node--evaluation {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+}
+.capability-agent-node--guardrails {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+}
+.capability-agent-node--tools {
+    grid-column: 3;
+    grid-row: 2;
+    justify-self: end;
+}
+
+.capability-node-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
     border-radius: 50%;
-    background: #9688c8;
-    box-shadow: 0 0 0 3px rgba(150, 136, 200, 0.12);
 }
-.capability-art-callout--context {
-    top: 18%;
-    left: 5%;
-}
-.capability-art-callout--guardrails {
-    top: 14%;
-    right: 5%;
-}
-.capability-art-callout--orchestration {
-    right: 4%;
-    bottom: 14%;
-}
-.capability-art-callout--evaluation {
-    bottom: 11%;
-    left: 5%;
-}
-.capability-art-callout--guardrails .capability-art-callout-dot {
-    background: #78999a;
-    box-shadow: 0 0 0 3px rgba(120, 153, 154, 0.13);
-}
-.capability-art-callout--orchestration .capability-art-callout-dot {
-    background: #8d9fc0;
-    box-shadow: 0 0 0 3px rgba(141, 159, 192, 0.13);
-}
-.capability-art-callout--evaluation .capability-art-callout-dot {
-    background: #b58e83;
-    box-shadow: 0 0 0 3px rgba(181, 142, 131, 0.13);
-}
+.capability-node-dot--indigo { background: #6366f1; }
+.capability-node-dot--amber { background: #d97706; }
+.capability-node-dot--teal { background: #0d9488; }
+.capability-node-dot--sky { background: #0284c7; }
 
-.capability-servicenow-orb {
-    position: absolute;
-    z-index: 1;
-    left: 13%;
-    top: 50%;
-    transform: translateY(-50%);
-    filter: saturate(0.78);
-}
-
-.capability-platform-callouts {
-    position: absolute;
+.capability-agent-hub {
+    position: relative;
     z-index: 2;
-    top: 50%;
-    right: 5%;
     display: flex;
-    width: 48%;
+    width: 100%;
+    min-height: 124px;
+    grid-column: 2;
+    grid-row: 1 / span 2;
     flex-direction: column;
-    gap: 13px;
-    transform: translateY(-50%);
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 12px 8px;
+    background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
+    text-align: center;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255,255,255,0.07);
 }
-.capability-platform-callouts > div {
+
+.capability-agent-hub-mark {
+    display: flex;
+    width: 34px;
+    height: 34px;
+    align-items: center;
+    justify-content: center;
+    color: #a5b4fc;
+}
+
+.capability-agent-hub strong {
+    margin-top: 6px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+.capability-agent-hub > span {
+    margin-top: 3px;
+    color: #a5b4fc;
+    font-family: var(--font-geist-mono);
+    font-size: 8px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+}
+
+/* ServiceNow: platform hub branching into four static capability rows. */
+.capability-diagram--servicenow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 18px;
+}
+
+.capability-diagram-connectors--servicenow {
+    color: #0d9488;
+}
+
+.capability-platform-hub {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: 126px;
+    min-height: 138px;
+    flex: 0 0 126px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #1e293b;
+    border-radius: 14px;
+    padding: 12px 8px;
+    background: linear-gradient(155deg, #134e4a 0%, #0f172a 100%);
+    color: #5eead4;
+    text-align: center;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+
+.capability-platform-hub strong {
+    margin-top: 7px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+}
+.capability-platform-hub span {
+    margin-top: 4px;
+    color: #5eead4;
+    font-family: var(--font-geist-mono);
+    font-size: 7px;
+    font-weight: 650;
+    letter-spacing: 0.07em;
+}
+
+.capability-platform-rows {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    width: min(100%, 310px);
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.capability-platform-row {
     display: flex;
     min-width: 0;
+    min-height: 38px;
     align-items: center;
-    gap: 11px;
-    color: #536d72;
-}
-.capability-platform-callouts span {
-    color: #91aaab;
-    font-family: var(--font-geist-mono);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-}
-.capability-platform-callouts strong {
-    font-size: 12px;
-    font-weight: 620;
-    letter-spacing: -0.01em;
+    gap: 9px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 6px 10px;
+    background: rgba(255, 255, 255, 0.97);
 }
 
-/* Compact What We Do cards: icon + title, with the description directly below. */
+.capability-platform-row-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+}
+.capability-platform-row-dot--teal { background: #0d9488; }
+.capability-platform-row-dot--sky { background: #0284c7; }
+.capability-platform-row-dot--indigo { background: #4f46e5; }
+.capability-platform-row-dot--slate { background: #64748b; }
+
+.capability-platform-row > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 2px;
+}
+.capability-platform-row strong {
+    overflow: hidden;
+    color: #1e293b;
+    font-size: 11px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.capability-platform-row > div > span {
+    overflow: hidden;
+    color: #94a3b8;
+    font-size: 9px;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Four What We Do cards — short, white, icon-led and static. */
 .capability-work-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    margin-top: 18px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
 }
 
 .capability-work-card {
-    min-width: 0;
-    border: 1px solid var(--border);
-    border-radius: 19px;
-    padding: 22px;
-    background: rgba(255, 255, 255, 0.82);
-    box-shadow: none;
-}
-
-.capability-work-heading {
     display: flex;
     min-width: 0;
-    align-items: center;
-    gap: 13px;
+    min-height: 205px;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 21px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.capability-work-main {
+    min-width: 0;
 }
 
 .capability-work-icon {
     display: flex;
-    width: 46px;
-    height: 46px;
-    flex: 0 0 46px;
+    width: 40px;
+    height: 40px;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(23, 34, 56, 0.045);
-    border-radius: 14px;
-    color: #53657f;
-    background: rgba(23, 34, 56, 0.045);
+    margin-bottom: 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
 }
 
-.capability-work-card--automation .capability-work-icon {
-    color: #7165a6;
-    background: linear-gradient(145deg, rgba(170, 155, 220, 0.2), rgba(118, 132, 185, 0.09));
+.capability-work-icon--indigo {
+    border-color: #e0e7ff;
+    background: #eef2ff;
+    color: #4f46e5;
 }
-.capability-work-card--conversations .capability-work-icon {
-    color: #56868f;
-    background: linear-gradient(145deg, rgba(147, 194, 194, 0.2), rgba(107, 151, 183, 0.09));
+.capability-work-icon--sky {
+    border-color: #e0f2fe;
+    background: #f0f9ff;
+    color: #0284c7;
 }
-.capability-work-card--modernization .capability-work-icon {
-    color: #5d789b;
-    background: linear-gradient(145deg, rgba(147, 177, 216, 0.2), rgba(113, 145, 185, 0.09));
+.capability-work-icon--teal {
+    border-color: #ccfbf1;
+    background: #f0fdfa;
+    color: #0d9488;
 }
-.capability-work-card--productivity .capability-work-icon {
-    color: #a96d59;
-    background: linear-gradient(145deg, rgba(228, 170, 142, 0.22), rgba(193, 131, 113, 0.09));
+.capability-work-icon--slate {
+    border-color: #e2e8f0;
+    background: #f1f5f9;
+    color: #334155;
 }
 
-.capability-work-heading h3 {
-    min-width: 0;
-    margin: 0;
-    color: var(--foreground);
-    font-size: 17px;
-    font-weight: 650;
-    line-height: 1.25;
-    letter-spacing: -0.025em;
+.capability-work-card h3 {
+    margin: 0 0 7px;
+    color: #0f172a;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.28;
 }
 
 .capability-work-card p {
-    margin: 14px 0 0 59px;
-    color: var(--muted);
+    margin: 0;
+    color: #64748b;
     font-size: 13px;
-    line-height: 1.58;
+    line-height: 1.55;
 }
 
-@media (min-width: 680px) {
-    .capability-feature-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
+.capability-work-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 12px;
+}
+
+.capability-work-footer > span:first-child {
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 550;
+}
+
+.capability-work-indicator {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+.capability-work-indicator i {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #818cf8;
+    opacity: 0.72;
+}
+
+.capability-work-indicator--chat i {
+    background: #38a3cf;
+}
+.capability-work-indicator--layers {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    gap: 2px;
+}
+.capability-work-indicator--layers i {
+    height: 3px;
+    border-radius: 2px;
+}
+.capability-work-indicator--layers i:nth-child(1) { width: 24px; }
+.capability-work-indicator--layers i:nth-child(2) { width: 18px; opacity: 0.56; }
+.capability-work-indicator--layers i:nth-child(3) { width: 12px; opacity: 0.4; }
+.capability-work-indicator--code i {
+    width: 20px;
+    height: 4px;
+    border-radius: 2px;
+    background: #64748b;
+}
+.capability-work-indicator--code i:nth-child(2) { width: 13px; opacity: 0.55; }
+.capability-work-indicator--code i:nth-child(3) { width: 17px; opacity: 0.72; }
+
+@media (max-width: 1100px) {
+    .capability-feature-card {
+        min-height: 0;
+        padding: 25px;
+    }
+
+    .capability-diagram--agentic {
+        grid-template-columns: minmax(0, 1fr) 122px minmax(0, 1fr);
+        gap: 9px;
+        padding: 13px;
+    }
+
+    .capability-agent-node {
+        padding-inline: 8px;
+        font-size: 9px;
+    }
+
+    .capability-platform-hub {
+        width: 108px;
+        flex-basis: 108px;
+    }
+
+    .capability-diagram--servicenow {
+        gap: 12px;
+        padding: 13px;
     }
 
     .capability-work-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (min-width: 1180px) {
-    .capability-work-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .capability-work-card {
-        min-height: 164px;
-        padding: 19px;
-    }
-
-    .capability-work-icon {
-        width: 42px;
-        height: 42px;
-        flex-basis: 42px;
-        border-radius: 13px;
-    }
-
-    .capability-work-heading h3 {
-        font-size: 16px;
-    }
-
-    .capability-work-card p {
-        margin-left: 55px;
-        font-size: 12px;
     }
 }
 
 @media (max-width: 700px) {
+    .capability-feature-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .capability-feature-card {
-        min-height: 0;
-        padding: 22px;
-        gap: 16px;
+        padding: 21px;
     }
 
-    .capability-feature-art {
-        min-height: 190px;
+    .capability-card-topline {
+        margin-bottom: 20px;
     }
 
-    .capability-art-callout {
-        min-height: 28px;
+    .capability-feature-copy h3 {
+        font-size: 23px;
+    }
+
+    .capability-feature-copy p {
+        font-size: 14px;
+    }
+
+    .capability-diagram {
+        min-height: 205px;
+        margin-top: 24px;
+    }
+
+    .capability-diagram--agentic {
+        grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+        padding: 10px;
         gap: 6px;
-        padding-inline: 9px;
-        font-size: 9px;
     }
 
-    .capability-art-callout--context {
-        top: 10%;
-        left: 2%;
-    }
-    .capability-art-callout--guardrails {
-        top: 10%;
-        right: 2%;
-    }
-    .capability-art-callout--orchestration {
-        right: 2%;
-        bottom: 8%;
-    }
-    .capability-art-callout--evaluation {
-        bottom: 8%;
-        left: 2%;
+    .capability-agent-node {
+        min-height: 36px;
+        gap: 5px;
+        padding-inline: 6px;
+        font-size: 8px;
     }
 
-    .capability-agentic-orb {
-        width: 132px !important;
-        height: 132px !important;
+    .capability-agent-hub {
+        min-height: 112px;
+        padding-inline: 5px;
     }
 
-    .capability-servicenow-orb {
-        left: 2%;
-        width: 112px !important;
-        height: 112px !important;
-    }
-
-    .capability-platform-callouts {
-        right: 3%;
-        width: 55%;
-        gap: 11px;
-    }
-
-    .capability-platform-callouts strong {
+    .capability-agent-hub strong {
         font-size: 10px;
     }
 
+    .capability-agent-hub > span {
+        font-size: 7px;
+    }
+
+    .capability-diagram--servicenow {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .capability-platform-hub {
+        width: 94px;
+        min-height: 126px;
+        flex-basis: 94px;
+    }
+
+    .capability-platform-hub strong {
+        font-size: 10px;
+    }
+
+    .capability-platform-hub span {
+        font-size: 6px;
+    }
+
+    .capability-platform-row {
+        min-height: 36px;
+        padding-inline: 7px;
+    }
+
+    .capability-platform-row strong {
+        font-size: 9px;
+    }
+
+    .capability-platform-row > div > span {
+        font-size: 8px;
+    }
+
+    .capability-work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
     .capability-work-card {
-        padding: 19px;
+        min-height: 194px;
+        padding: 17px;
+    }
+}
+
+@media (max-width: 430px) {
+    .capability-diagram--agentic {
+        grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1fr);
+        padding: 8px;
+        gap: 5px;
     }
 
-    .capability-work-heading h3 {
-        font-size: 16px;
+    .capability-agent-node {
+        max-width: 100%;
+        min-height: 34px;
+        font-size: 7px;
     }
 
-    .capability-work-card p {
-        font-size: 12px;
+    .capability-node-dot {
+        width: 5px;
+        height: 5px;
+        flex-basis: 5px;
+    }
+
+    .capability-agent-hub {
+        min-height: 102px;
+    }
+
+    .capability-work-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .capability-work-card {
+        min-height: 0;
     }
 }
 /* Buttons */
