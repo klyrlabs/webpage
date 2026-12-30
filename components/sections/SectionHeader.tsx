@@ -15,9 +15,10 @@ export default function SectionHeader({
 
     return (
         <div className={`mb-14 max-w-3xl ${alignment}`}>
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-[var(--brand)]">
-                {eyebrow}
-            </p>
+            <div className="section-eyebrow-row">
+                <span className="section-eyebrow-pill">{eyebrow}</span>
+                <span className="section-eyebrow-divider" aria-hidden="true" />
+            </div>
 
             <h2 className="text-3xl font-semibold tracking-[-0.03em] text-[var(--foreground)] md:text-4xl">
                 {title}

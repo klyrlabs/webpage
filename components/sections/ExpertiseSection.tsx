@@ -1,17 +1,53 @@
 import Container from "@/components/layout/Container";
 import SectionHeader from "./SectionHeader";
 import {
-    BrainCircuit,
     Layers3,
-    Workflow,
     Code2,
     Network,
     Users,
 } from "lucide-react";
 
+function AiDiamondStar() {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M12 2.75 14.35 9.65 21.25 12 14.35 14.35 12 21.25 9.65 14.35 2.75 12 9.65 9.65 12 2.75Z" />
+            <path d="m19.1 2.8.55 1.55 1.55.55-1.55.55-.55 1.55-.55-1.55L17 4.9l1.55-.55.55-1.55Z" />
+        </svg>
+    );
+}
+
+function ServiceNowRing() {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M19.1 7.1a8 8 0 1 1-2.2-2.2" />
+            <path d="M16.7 3.7h3.8v3.8" />
+        </svg>
+    );
+}
+
 const expertise = [
     {
-        icon: BrainCircuit,
+        icon: AiDiamondStar,
         title: "AI Engineering",
         description:
             "Strategy, LLMs, agents, RAG, and AI platforms that solve real business problems.",
@@ -23,7 +59,7 @@ const expertise = [
             "Modern architectures, cloud-native platforms, and engineering excellence.",
     },
     {
-        icon: Workflow,
+        icon: ServiceNowRing,
         title: "ServiceNow Specialists",
         description:
             "Implementations, customizations, migrations, and AI-powered workflows.",
