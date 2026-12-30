@@ -11,7 +11,7 @@ export default function Logo() {
                 width={809}
                 height={167}
                 priority
-                className="h-10 w-auto"
+                className="h-[calc(var(--spacing)*7.7)] w-auto"
             />
         </a>
     );
