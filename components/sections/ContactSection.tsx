@@ -37,7 +37,7 @@ export default function ContactSection() {
                             Let&apos;s Connect
                             <ArrowUpRight size={17} strokeWidth={1.8} />
                         </a>
-                        <span>Connect with KLYR Labs on LinkedIn</span>
+                        <span>Reach out on LinkedIn</span>
                     </div>
                 </div>
             </Container>

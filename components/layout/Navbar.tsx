@@ -18,7 +18,7 @@ const links = [
 
 export default function Navbar() {
     return (
-        <header className="site-header sticky top-0 z-50">
+        <header id="top" className="site-header sticky top-0 z-50">
             <Container>
                 <div className="flex h-[72px] items-center justify-between">
                     <Logo />
