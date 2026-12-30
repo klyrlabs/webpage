@@ -367,7 +367,7 @@ button {
 .capability-diagram--servicenow {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     gap: 22px;
     padding: 18px;
 }
@@ -416,34 +416,28 @@ button {
     position: relative;
     z-index: 2;
     display: flex;
-    width: auto;
-    max-width: none;
+    width: 420px;
+    max-width: calc(100% - 126px);
     min-width: 0;
-    flex: 1 1 0;
+    flex: 0 1 420px;
     flex-direction: column;
     gap: 8px;
+    margin-left: auto;
 }
 
 .capability-platform-row {
     display: flex;
     min-width: 0;
-    min-height: 44px;
+    min-height: 42px;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
+    gap: 9px;
     border: 1px solid #e2e8f0;
     border-radius: 9px;
-    padding: 6px 11px;
+    padding: 6px 12px;
     background: rgba(255, 255, 255, 0.97);
 }
 
-.capability-platform-row-main {
-    display: flex;
-    min-width: 0;
-    flex: 1 1 auto;
-    align-items: center;
-    gap: 9px;
-}
+
 
 .capability-platform-row-dot {
     width: 7px;
@@ -480,38 +474,12 @@ button {
     white-space: nowrap;
 }
 
-.capability-platform-row-icon {
-    display: flex;
-    width: 31px;
-    height: 31px;
-    flex: 0 0 31px;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid transparent;
-    border-radius: 8px;
-    opacity: 0.9;
-}
 
-.capability-platform-row-icon--teal {
-    border-color: #d5f0eb;
-    background: #f1faf8;
-    color: #0d9488;
-}
-.capability-platform-row-icon--sky {
-    border-color: #dbeefa;
-    background: #f2f9fd;
-    color: #0284c7;
-}
-.capability-platform-row-icon--indigo {
-    border-color: #e3e5fb;
-    background: #f6f6ff;
-    color: #4f46e5;
-}
-.capability-platform-row-icon--slate {
-    border-color: #e2e8f0;
-    background: #f8fafc;
-    color: #64748b;
-}
+
+
+
+
+
 
 /* Four What We Do cards — exact layout and motion language from the HTML reference. */
 .capability-work-grid {
@@ -790,9 +758,10 @@ button {
     }
 
     .capability-platform-rows {
-        width: auto;
-        max-width: none;
-        flex: 1 1 0;
+        width: 380px;
+        max-width: calc(100% - 114px);
+        flex: 0 1 380px;
+        margin-left: auto;
     }
 
     .capability-work-grid {
@@ -880,27 +849,16 @@ button {
     }
 
     .capability-platform-rows {
-        width: auto;
-        max-width: none;
-        flex: 1 1 0;
+        width: 300px;
+        max-width: calc(100% - 98px);
+        flex: 0 1 300px;
         gap: 7px;
+        margin-left: auto;
     }
 
     .capability-platform-row {
         min-height: 36px;
-        gap: 7px;
-        padding-inline: 7px;
-    }
-
-    .capability-platform-row-icon {
-        width: 27px;
-        height: 27px;
-        flex-basis: 27px;
-    }
-
-    .capability-platform-row-icon svg {
-        width: 15px;
-        height: 15px;
+        padding-inline: 9px;
     }
 
     .capability-platform-row strong {
@@ -973,34 +931,22 @@ button {
     }
 
     .capability-platform-rows {
-        width: auto;
-        max-width: none;
-        flex: 1 1 0;
+        width: 230px;
+        max-width: calc(100% - 84px);
+        flex: 0 1 230px;
         gap: 6px;
+        margin-left: auto;
     }
 
     .capability-platform-row {
         min-height: 33px;
-        gap: 5px;
-        padding-inline: 5px;
+        padding-inline: 6px;
     }
 
     .capability-platform-row-dot {
         width: 5px;
         height: 5px;
         flex-basis: 5px;
-    }
-
-    .capability-platform-row-icon {
-        width: 23px;
-        height: 23px;
-        flex-basis: 23px;
-        border-radius: 6px;
-    }
-
-    .capability-platform-row-icon svg {
-        width: 13px;
-        height: 13px;
     }
 
     .capability-platform-row strong {
