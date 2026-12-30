@@ -11,14 +11,38 @@ const links = [
 
 export default function Navbar() {
   return (
-    <header className="site-header sticky top-0 z-50">
+    <header className="site-header">
       <Container>
         <div className="nav-inner">
           <Logo />
-          <nav className="nav-links flex items-center gap-7" aria-label="Main navigation">
-            {links.map((item) => <a key={item.label} href={item.href} className="site-link">{item.label}</a>)}
+
+          <nav className="nav-links" aria-label="Main navigation">
+            {links.map((item) => (
+              <a key={item.label} href={item.href} className="site-link">
+                {item.label}
+              </a>
+            ))}
           </nav>
-          <a href="#contact" className="primary-button nav-cta">Get in touch <span aria-hidden="true">↗</span></a>
+
+          <a href="#contact" className="primary-button nav-cta">
+            Get in touch <span aria-hidden="true">↗</span>
+          </a>
+
+          <details className="mobile-nav">
+            <summary className="mobile-menu-toggle">
+              Menu <span aria-hidden="true">+</span>
+            </summary>
+            <nav className="mobile-menu-panel" aria-label="Mobile navigation">
+              {links.map((item) => (
+                <a key={item.label} href={item.href} className="site-link">
+                  {item.label}
+                </a>
+              ))}
+              <a href="#contact" className="primary-button">
+                Get in touch <span aria-hidden="true">↗</span>
+              </a>
+            </nav>
+          </details>
         </div>
       </Container>
     </header>

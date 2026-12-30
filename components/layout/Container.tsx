@@ -1,4 +1,8 @@
-type Props = { children: React.ReactNode; className?: string; };
+type Props = {
+  children: React.ReactNode;
+  className?: string;
+};
+
 export default function Container({ children, className = "" }: Props) {
-  return <div className={`container ${className}`}>{children}</div>;
+  return <div className={`page-container ${className}`}>{children}</div>;
 }
