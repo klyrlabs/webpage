@@ -87,7 +87,7 @@ const expertise = [
 
 export default function ExpertiseSection() {
     return (
-        <section id="expertise" className="py-8">
+        <section id="capabilities" className="py-8">
             <Container>
                 <SectionHeader
                     eyebrow="What we do"
