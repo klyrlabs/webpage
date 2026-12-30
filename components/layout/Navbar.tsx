@@ -28,7 +28,7 @@ export default function Navbar() {
     return (
         <header className="site-header sticky top-0 z-50">
             <Container>
-                <div className="flex h-20 items-center justify-between">
+                <div className="flex h-[72px] items-center justify-between">
                     <Logo />
 
                     <nav className="hidden items-center gap-10 lg:flex" aria-label="Main navigation">
