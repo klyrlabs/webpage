@@ -1,6 +1,6 @@
 import Container from "@/components/layout/Container";
 import SectionHeader from "./SectionHeader";
-import { SearchCheck, Workflow, ShieldCheck } from "lucide-react";
+import { SearchCheck, Workflow, ShieldCheck, type LucideIcon } from "lucide-react";
 
 type DeliveryStage = {
     number: string;
@@ -9,7 +9,7 @@ type DeliveryStage = {
     description: string;
     timeline: string;
     deliverable: string;
-    icon: React.ComponentType<{ size?: number; strokeWidth?: number }>;
+    icon: LucideIcon;
 };
 
 const stages: DeliveryStage[] = [
