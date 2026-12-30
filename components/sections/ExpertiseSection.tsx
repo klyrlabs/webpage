@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Container from "@/components/layout/Container";
 import SectionHeader from "./SectionHeader";
 import {
@@ -7,12 +8,12 @@ import {
     Users,
 } from "lucide-react";
 
-function AiDiamondStar() {
+function AiDiamondStar({ size = 24 }: { size?: number }) {
     return (
         <svg
             viewBox="0 0 24 24"
-            width="24"
-            height="24"
+            width={size}
+            height={size}
             fill="none"
             stroke="currentColor"
             strokeWidth="1.8"
@@ -26,22 +27,16 @@ function AiDiamondStar() {
     );
 }
 
-function ServiceNowRing() {
+function ServiceNowMark({ size = 24 }: { size?: number }) {
     return (
-        <svg
-            viewBox="0 0 24 24"
-            width="24"
-            height="24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+        <Image
+            src="/servicenow-mark.svg"
+            alt=""
             aria-hidden="true"
-        >
-            <path d="M19.1 7.1a8 8 0 1 1-2.2-2.2" />
-            <path d="M16.7 3.7h3.8v3.8" />
-        </svg>
+            width={size}
+            height={size}
+            className="object-contain"
+        />
     );
 }
 
@@ -59,7 +54,7 @@ const expertise = [
             "Modern architectures, cloud-native platforms, and engineering excellence.",
     },
     {
-        icon: ServiceNowRing,
+        icon: ServiceNowMark,
         title: "ServiceNow Specialists",
         description:
             "Implementations, customizations, migrations, and AI-powered workflows.",
