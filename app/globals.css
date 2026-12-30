@@ -444,21 +444,13 @@ button {
     white-space: nowrap;
 }
 
-.capability-platform-row-dot {
-    width: 6px;
-    height: 6px;
-    flex: 0 0 6px;
-    border-radius: 50%;
-}
-.capability-platform-row-dot--teal { background: #0d9488; }
-.capability-platform-row-dot--sky { background: #0284c7; }
-.capability-platform-row-dot--indigo { background: #4f46e5; }
-.capability-platform-row-dot--slate { background: #64748b; }
 
-.capability-flow-item--external {
-    padding-left: 11px;
-    border-left: 2px solid #d9defb;
-}
+
+
+
+
+
+
 
 .capability-flow-bridge {
     display: flex;

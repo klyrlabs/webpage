@@ -52,10 +52,10 @@ function AgenticDiagram() {
 }
 
 const serviceNowCapabilities = [
-    { title: "Now Assist", detail: "Generative AI experiences", color: "teal" },
-    { title: "AI Search", detail: "Enterprise discovery", color: "sky" },
-    { title: "Intelligent Workflows", detail: "Connected actions", color: "indigo" },
-    { title: "Enterprise Data", detail: "CMDB · CSDM · ITOM", color: "slate" },
+    { title: "Now Assist", detail: "Generative AI experiences" },
+    { title: "AI Search", detail: "Enterprise discovery" },
+    { title: "Intelligent Workflows", detail: "Connected actions" },
+    { title: "Enterprise Data", detail: "CMDB · CSDM · ITOM" },
 ];
 
 const externalApiCapabilities = [
@@ -83,7 +83,6 @@ function ServiceNowDiagram() {
                     <div className="capability-flow-items">
                         {serviceNowCapabilities.map((item) => (
                             <div className="capability-flow-item" key={item.title}>
-                                <span className={"capability-platform-row-dot capability-platform-row-dot--" + item.color} />
                                 <div>
                                     <strong>{item.title}</strong>
                                     <span>{item.detail}</span>
@@ -97,7 +96,7 @@ function ServiceNowDiagram() {
 
                 <div className="capability-klyr-service capability-klyr-service--central">
                     <Workflow size={24} strokeWidth={1.65} />
-                    <strong>KLYR Labs Services</strong>
+                    <strong>KLYR Services</strong>
                     <span>INTEGRATION LAYER</span>
                 </div>
 
