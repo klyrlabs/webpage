@@ -4,7 +4,12 @@ import Container from "@/components/layout/Container";
 import SectionHeader from "./SectionHeader";
 import {
     BrainCircuit,
+    Database,
     Layers3,
+    Search,
+    Sparkles,
+    Workflow,
+    type LucideIcon,
 } from "lucide-react";
 
 function AgenticDiagram() {
@@ -50,11 +55,16 @@ function AgenticDiagram() {
     );
 }
 
-const serviceNowCapabilities = [
-    { title: "Now Assist", detail: "Generative AI experiences", color: "teal" },
-    { title: "AI Search", detail: "Enterprise discovery", color: "sky" },
-    { title: "Intelligent Workflows", detail: "Connected actions", color: "indigo" },
-    { title: "Enterprise Data", detail: "CMDB · CSDM · ITOM", color: "slate" },
+const serviceNowCapabilities: {
+    title: string;
+    detail: string;
+    color: string;
+    icon: LucideIcon;
+}[] = [
+    { title: "Now Assist", detail: "Generative AI experiences", color: "teal", icon: Sparkles },
+    { title: "AI Search", detail: "Enterprise discovery", color: "sky", icon: Search },
+    { title: "Intelligent Workflows", detail: "Connected actions", color: "indigo", icon: Workflow },
+    { title: "Enterprise Data", detail: "CMDB · CSDM · ITOM", color: "slate", icon: Database },
 ];
 
 function ServiceNowDiagram() {
@@ -75,15 +85,23 @@ function ServiceNowDiagram() {
             </div>
 
             <div className="capability-platform-rows">
-                {serviceNowCapabilities.map((item) => (
-                    <div className="capability-platform-row" key={item.title}>
-                        <span className={"capability-platform-row-dot capability-platform-row-dot--" + item.color} />
-                        <div>
-                            <strong>{item.title}</strong>
-                            <span>{item.detail}</span>
+                {serviceNowCapabilities.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                        <div className="capability-platform-row" key={item.title}>
+                            <div className="capability-platform-row-main">
+                                <span className={"capability-platform-row-dot capability-platform-row-dot--" + item.color} />
+                                <div className="capability-platform-row-copy">
+                                    <strong>{item.title}</strong>
+                                    <span>{item.detail}</span>
+                                </div>
+                            </div>
+                            <div className={"capability-platform-row-icon capability-platform-row-icon--" + item.color} aria-hidden="true">
+                                <Icon size={17} strokeWidth={1.7} />
+                            </div>
                         </div>
-                    </div>
-                ))}
+                    );
+                })}
             </div>
         </div>
     );
