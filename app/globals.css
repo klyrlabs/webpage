@@ -108,8 +108,8 @@ button {
 }
 
 .hero-wave {
-    object-fit: cover;
-    object-position: center 28%;
+    object-fit: fill;
+    object-position: center center;
     opacity: 0.75;
     -webkit-mask-image: linear-gradient(90deg, #0000 10%, #00000029 40%, #000000ad 70%, #000 100%);
     mask-image: linear-gradient(90deg, #0000 10%, #00000029 40%, #000000ad 70%, #000 100%);
@@ -117,7 +117,7 @@ button {
 
 @media (max-width: 768px) {
     .hero-wave {
-        object-position: center top;
+        object-position: center center;
     }
 }
 
