@@ -70,7 +70,7 @@ export default function ExpertiseSection() {
                         return (
                             <div
                                 key={item.title}
-                                className="capability-card group rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1"
+                                className="capability-card group rounded-3xl p-8"
                             >
                                 <div className="flex items-center gap-4">
                                     <div className="capability-icon-wrap flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">

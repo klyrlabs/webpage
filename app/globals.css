@@ -12,7 +12,7 @@
     --muted: #68758a;
     --muted-light: #98a1ae;
 
-    --border: rgba(23, 34, 56, 0.12);
+    --border: #9397a01f;
 
     --brand: #172238;
     --brand-hover: #293a57;
@@ -69,6 +69,8 @@ button {
 /* Navigation */
 .site-header {
     border-bottom: 1px solid var(--border);
+    border-bottom-right-radius: 40px;
+    border-bottom-left-radius: 40px;
     background: rgba(241, 242, 244, 0.88);
     backdrop-filter: blur(20px);
 }
@@ -86,7 +88,7 @@ button {
 .hero-panel {
     border: 1px solid var(--border);
     background: var(--surface);
-    box-shadow: 0 24px 70px rgba(23, 34, 56, 0.045);
+    box-shadow: none;
 }
 
 .hero-glow {
@@ -108,6 +110,20 @@ button {
     object-fit: cover;
     object-position: center 28%;
     opacity: 0.25;
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.16) 28%,
+        rgba(0, 0, 0, 0.68) 62%,
+        #000 100%
+    );
+    mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.16) 28%,
+        rgba(0, 0, 0, 0.68) 62%,
+        #000 100%
+    );
 }
 
 @media (max-width: 768px) {
@@ -149,23 +165,25 @@ button {
 .capability-card {
     border: 1px solid var(--border);
     background: rgba(255, 255, 255, 0.72);
-    box-shadow: 0 8px 24px rgba(23, 34, 56, 0.025);
+    box-shadow: none;
+    transition: none;
 }
 
 .capability-card:hover {
-    border-color: rgba(23, 34, 56, 0.24);
-    background: #ffffff;
-    box-shadow: 0 18px 42px rgba(23, 34, 56, 0.075);
+    border-color: var(--border);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: none;
+    transform: none;
 }
 
 .capability-icon-wrap {
     background: var(--brand-soft);
     color: var(--brand);
-    transition: background 180ms ease;
+    transition: none;
 }
 
 .capability-card:hover .capability-icon-wrap {
-    background: rgba(23, 34, 56, 0.12);
+    background: var(--brand-soft);
 }
 
 .capability-description {
