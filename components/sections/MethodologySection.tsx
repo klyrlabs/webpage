@@ -7,7 +7,6 @@ type DeliveryStage = {
     phase: string;
     title: string;
     description: string;
-    timeline: string;
     deliverable: string;
     icon: LucideIcon;
 };
@@ -19,7 +18,6 @@ const stages: DeliveryStage[] = [
         title: "Platform & AI Readiness",
         description:
             "Deep technical inspection of your ServiceNow instance, CMDB health, integration bottlenecks, and high-ROI automation candidates.",
-        timeline: "1–2 Weeks",
         deliverable: "Target Blueprint",
         icon: SearchCheck,
     },
@@ -29,7 +27,6 @@ const stages: DeliveryStage[] = [
         title: "Production-Grade Pilot",
         description:
             "Our Agile SPods deploy a working Agentic AI workflow or scoped application in your sub-production instance with real enterprise data.",
-        timeline: "3–4 Weeks",
         deliverable: "Live Pilot",
         icon: Workflow,
     },
@@ -39,7 +36,6 @@ const stages: DeliveryStage[] = [
         title: "Hardening & Handover",
         description:
             "Full CI/CD automation, automated test frameworks (ATF), security sign-off, and internal team enablement for long-term autonomy.",
-        timeline: "Ongoing",
         deliverable: "Zero-Debt Ops",
         icon: ShieldCheck,
     },
@@ -60,33 +56,24 @@ export default function MethodologySection() {
                     description="We eliminate multi-quarter discovery bottlenecks with a structured, engineering-first engagement model."
                 />
 
-                <div className="methodology-grid">
+                <div className="methodology-pathway">
                     {stages.map((stage) => {
                         const Icon = stage.icon;
 
                         return (
-                            <article className="methodology-card" key={stage.number}>
-                                <div className="methodology-card-top">
-                                    <span className="methodology-stage-label">
-                                        {stage.number} / {stage.phase}
-                                    </span>
-                                    <div className="methodology-icon">
-                                        <Icon size={20} strokeWidth={1.7} />
-                                    </div>
+                            <article className="methodology-stage" key={stage.number}>
+                                <div className="methodology-stage-head">
+                                    <span className="methodology-stage-number">{stage.number}</span>
+                                    <span className="methodology-stage-phase">{stage.phase}</span>
+                                    <Icon className="methodology-stage-icon" size={20} strokeWidth={1.7} />
                                 </div>
 
                                 <h3>{stage.title}</h3>
                                 <p>{stage.description}</p>
 
-                                <div className="methodology-card-meta">
-                                    <div>
-                                        <span>Timeline</span>
-                                        <strong>{stage.timeline}</strong>
-                                    </div>
-                                    <div>
-                                        <span>Deliverable</span>
-                                        <strong>{stage.deliverable}</strong>
-                                    </div>
+                                <div className="methodology-output">
+                                    <span>Deliverable</span>
+                                    <strong>{stage.deliverable}</strong>
                                 </div>
                             </article>
                         );
