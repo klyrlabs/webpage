@@ -15,15 +15,15 @@ export default function SectionHeader({
 
     return (
         <div className={`mb-14 max-w-3xl ${alignment}`}>
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-violet-400">
+            <p className="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-[var(--brand)]">
                 {eyebrow}
             </p>
 
-            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-white md:text-4xl">
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-[var(--foreground)] md:text-4xl">
                 {title}
             </h2>
 
-            <p className="mt-5 text-base leading-7 text-zinc-400 md:text-lg">
+            <p className="mt-5 text-base leading-7 text-[var(--muted)] md:text-lg">
                 {description}
             </p>
         </div>

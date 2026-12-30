@@ -12,6 +12,9 @@ export default function Button({
     children,
     variant = "primary",
 }: ButtonProps) {
+    const variantClass =
+        variant === "secondary" ? "button-secondary" : "button-primary";
+
     const className = `inline-flex
         items-center
         gap-2
@@ -23,11 +26,7 @@ export default function Button({
         transition-all
         duration-150
         active:scale-[0.98]
-        ${
-            variant === "secondary"
-                ? "border border-zinc-700 bg-zinc-900/50 text-zinc-200 hover:bg-zinc-800"
-                : "bg-[#6c47c6] text-white hover:brightness-110"
-        }`;
+        ${variantClass}`;
 
     if (href) {
         return (

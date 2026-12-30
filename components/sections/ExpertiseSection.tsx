@@ -57,7 +57,7 @@ export default function ExpertiseSection() {
                     title={
                         <>
                             End-to-end engineering for the{" "}
-                            <span className="text-violet-400">AI era</span>
+                            <span className="text-[var(--brand)]">AI era</span>
                         </>
                     }
                     description="From strategy to execution, we partner with ambitious teams to build, modernize, and scale intelligent systems."
@@ -70,10 +70,10 @@ export default function ExpertiseSection() {
                         return (
                             <div
                                 key={item.title}
-                                className="group rounded-3xl border border-white/10 bg-white/[0.03] p-8 transition-all duration-300 hover:-translate-y-1 hover:border-violet-500/30 hover:bg-white/[0.05]"
+                                className="capability-card group rounded-3xl p-8 transition-all duration-300 hover:-translate-y-1"
                             >
                                 <div className="flex items-center gap-4">
-                                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-violet-500/10 text-violet-400 transition group-hover:bg-violet-500/20">
+                                    <div className="capability-icon-wrap flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
                                         <Icon size={24} />
                                     </div>
 
@@ -82,7 +82,7 @@ export default function ExpertiseSection() {
                                     </h3>
                                 </div>
 
-                                <p className="mt-6 leading-7 text-zinc-400">
+                                <p className="capability-description mt-6 leading-7">
                                     {item.description}
                                 </p>
                             </div>

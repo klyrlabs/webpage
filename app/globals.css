@@ -1,32 +1,39 @@
 @import "tailwindcss";
 
+/* KLYR Labs light theme */
 :root {
-    --background: #070b12;
-    --surface: rgba(255, 255, 255, 0.04);
-    --surface-2: rgba(255, 255, 255, 0.06);
+    color-scheme: light;
 
-    --foreground: #f5f7fa;
-    --muted: #96a0ae;
+    --background: #f3f2ec;
+    --surface: rgba(255, 255, 255, 0.78);
+    --surface-2: rgba(23, 34, 56, 0.035);
 
-    --border: rgba(255, 255, 255, 0.08);
+    --foreground: #172238;
+    --muted: #68758a;
+    --muted-light: #98a1ae;
 
-    --brand: #6d5dfb;
-    --brand-hover: #7e6eff;
+    --border: rgba(23, 34, 56, 0.12);
+
+    --brand: #172238;
+    --brand-hover: #293a57;
+    --brand-soft: rgba(23, 34, 56, 0.07);
 
     --radius: 20px;
 }
 
-/* * {
-    margin: 0;
-    padding: 0;
+*,
+*::before,
+*::after {
     box-sizing: border-box;
-} */
+}
 
 html {
+    color-scheme: light;
     scroll-behavior: smooth;
 }
 
 body {
+    margin: 0;
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-geist-sans);
@@ -43,18 +50,15 @@ button {
 }
 
 ::selection {
-    background: var(--brand);
-    color: white;
+    background: rgba(23, 34, 56, 0.16);
+    color: var(--foreground);
 }
 
-/* -------------------------- */
-
+/* Shared layout */
 .container {
     width: min(1280px, calc(100% - 48px));
     margin-inline: auto;
 }
-
-/* -------------------------- */
 
 .surface {
     background: var(--surface);
@@ -62,27 +66,45 @@ button {
     backdrop-filter: blur(18px);
 }
 
-/* -------------------------- */
-
-.hero-gradient {
-    position: absolute;
-    width: 700px;
-    height: 700px;
-    right: -240px;
-    top: -260px;
-    background: radial-gradient(circle, var(--brand), transparent 70%);
-    opacity: 0.18;
-    filter: blur(90px);
-    pointer-events: none;
+/* Navigation */
+.site-header {
+    border-bottom: 1px solid var(--border);
+    background: rgba(243, 242, 236, 0.86);
+    backdrop-filter: blur(20px);
 }
 
-/* -------------------------- */
+.site-nav-link {
+    color: var(--muted);
+    transition: color 180ms ease;
+}
 
+.site-nav-link:hover {
+    color: var(--foreground);
+}
+
+/* Hero */
+.hero-panel {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: 0 24px 70px rgba(23, 34, 56, 0.045);
+}
+
+.hero-glow {
+    background: radial-gradient(
+        circle,
+        rgba(77, 105, 151, 0.12),
+        transparent 70%
+    );
+    filter: blur(90px);
+}
+
+/* Shared typography */
 .section {
     padding: 110px 0;
 }
 
 .section-title {
+    color: var(--foreground);
     font-size: 48px;
     line-height: 1.1;
     font-weight: 700;
@@ -96,18 +118,64 @@ button {
 }
 
 .eyebrow {
-    font-family: "Geist Mono", monospace;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    margin: 0 0 22px;
-    background: linear-gradient(90deg, #8457f0, #c661e0, #7aa8f2);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
     display: inline-block;
+    margin: 0 0 22px;
+    color: var(--brand);
+    font-family: var(--font-geist-mono);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
-/* -------------------------- */
+/* Capability cards retain the existing layout and interaction. */
+.capability-card {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 8px 24px rgba(23, 34, 56, 0.025);
+}
+
+.capability-card:hover {
+    border-color: rgba(23, 34, 56, 0.24);
+    background: #ffffff;
+    box-shadow: 0 18px 42px rgba(23, 34, 56, 0.075);
+}
+
+.capability-icon-wrap {
+    background: var(--brand-soft);
+    color: var(--brand);
+    transition: background 180ms ease;
+}
+
+.capability-card:hover .capability-icon-wrap {
+    background: rgba(23, 34, 56, 0.12);
+}
+
+.capability-description {
+    color: var(--muted);
+}
+
+/* Buttons */
+.button-primary {
+    border: 1px solid var(--brand);
+    background: var(--brand);
+    color: #ffffff;
+}
+
+.button-primary:hover {
+    border-color: var(--brand-hover);
+    background: var(--brand-hover);
+}
+
+.button-secondary {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--foreground);
+}
+
+.button-secondary:hover {
+    border-color: rgba(23, 34, 56, 0.24);
+    background: #ffffff;
+}
 
 @media (max-width: 768px) {
     .container {
@@ -120,5 +188,19 @@ button {
 
     .section-title {
         font-size: 36px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 }
