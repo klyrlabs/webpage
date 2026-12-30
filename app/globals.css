@@ -504,7 +504,7 @@ button {
 /* Four What We Do cards — exact layout and motion language from the HTML reference. */
 .capability-work-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
     margin-top: 20px;
 }
@@ -556,6 +556,16 @@ button {
     background: #f1f5f9;
     border-color: #e2e8f0;
     color: #334155;
+}
+.capability-work-icon--data-harvesting {
+    background: #effaf8;
+    border-color: #d2eee8;
+    color: #0d9488;
+}
+.capability-work-icon--model-training {
+    background: #f5f3ff;
+    border-color: #e9e2ff;
+    color: #7562b4;
 }
 
 .capability-work-card h3 {
@@ -685,6 +695,78 @@ button {
     animation-duration: 0.6s;
 }
 
+/* Data harvesting: a scan passes across collected data points. */
+.harvest-indicator {
+    position: relative;
+    display: inline-flex;
+    width: 32px;
+    height: 20px;
+    align-items: flex-end;
+    gap: 3px;
+    overflow: hidden;
+}
+.harvest-indicator span {
+    width: 5px;
+    border-radius: 2px 2px 1px 1px;
+    background: #0d9488;
+    opacity: 0.55;
+}
+.harvest-indicator span:nth-child(1) { height: 8px; }
+.harvest-indicator span:nth-child(2) { height: 13px; }
+.harvest-indicator span:nth-child(3) { height: 17px; }
+.harvest-indicator span:nth-child(4) { height: 11px; }
+.harvest-indicator::after {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -30%;
+    width: 9px;
+    background: linear-gradient(90deg, transparent, rgba(13, 148, 136, 0.48), transparent);
+    content: "";
+    animation: capability-harvest-scan 2.2s ease-in-out infinite;
+}
+
+/* Language model training: connected nodes converge on the model. */
+.model-indicator {
+    position: relative;
+    display: inline-flex;
+    width: 34px;
+    height: 22px;
+    align-items: center;
+    justify-content: space-between;
+}
+.model-indicator i {
+    position: relative;
+    z-index: 1;
+    width: 7px;
+    height: 7px;
+    border: 1.5px solid #9584ca;
+    border-radius: 50%;
+    background: #f5f3ff;
+    animation: capability-model-node 1.8s ease-in-out infinite;
+}
+.model-indicator i:nth-of-type(2) { animation-delay: 0.3s; }
+.model-indicator i:nth-of-type(3) { animation-delay: 0.6s; }
+.model-link {
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    right: 4px;
+    height: 1px;
+    background: #d5c9f0;
+}
+
+@keyframes capability-harvest-scan {
+    0% { left: -30%; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { left: 110%; opacity: 0; }
+}
+@keyframes capability-model-node {
+    0%, 100% { transform: scale(0.88); background: #f5f3ff; opacity: 0.62; }
+    50% { transform: scale(1.15); background: #9584ca; opacity: 1; }
+}
+
 /* Platform: three staggered layers gently pulse. */
 .layers-indicator {
     display: inline-flex;
@@ -739,7 +821,9 @@ button {
     .wf-dot,
     .chat-dot,
     .voice-bar,
-    .stack-bar {
+    .stack-bar,
+    .harvest-indicator::after,
+    .model-indicator i {
         animation: none !important;
     }
 }

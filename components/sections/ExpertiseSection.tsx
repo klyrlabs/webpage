@@ -156,6 +156,20 @@ const workAreas: WorkArea[] = [
             "Modernize legacy applications and platforms with scalable architecture and cleaner experiences.",
         footer: "Scalable Stack",
     },
+    {
+        id: "data-harvesting",
+        title: "Data Harvesting",
+        description:
+            "Collect, structure and enrich data from enterprise sources for reliable AI and analytics.",
+        footer: "Data Pipelines",
+    },
+    {
+        id: "model-training",
+        title: "Language Model Training",
+        description:
+            "Prepare domain-specific datasets and fine-tune language models for enterprise applications.",
+        footer: "Model Optimization",
+    },
 ];
 
 function WorkAreaIcon({ id }: { id: string }) {
@@ -185,6 +199,21 @@ function WorkAreaIcon({ id }: { id: string }) {
                     <polygon points="12 2 2 7 12 12 22 7 12 2" />
                     <polyline points="2 12 12 17 22 12" />
                     <polyline points="2 17 12 22 22 17" />
+                </svg>
+            )}
+            {id === "data-harvesting" && (
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M4 5h16l-6.2 7.1V19l-3.6 1.8v-8.7L4 5Z" />
+                    <path d="M8 8h8" />
+                </svg>
+            )}
+            {id === "model-training" && (
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="5" r="2" />
+                    <circle cx="5" cy="18" r="2" />
+                    <circle cx="19" cy="18" r="2" />
+                    <circle cx="12" cy="13" r="2" />
+                    <path d="M11 7 6 16M13 7l5 9M7 18h10M12 7v4" />
                 </svg>
             )}
         </div>
@@ -225,6 +254,23 @@ function WorkAreaIndicator({ id }: { id: string }) {
                 <span className="voice-bar" />
                 <span className="voice-bar" />
                 <span className="voice-bar" />
+            </div>
+        );
+    }
+
+    if (id === "data-harvesting") {
+        return (
+            <div className="harvest-indicator" aria-hidden="true">
+                <span /><span /><span /><span />
+            </div>
+        );
+    }
+
+    if (id === "model-training") {
+        return (
+            <div className="model-indicator" aria-hidden="true">
+                <span className="model-link" />
+                <i /><i /><i />
             </div>
         );
     }
