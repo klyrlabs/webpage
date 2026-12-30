@@ -259,7 +259,7 @@ button {
 }
 
 .capability-diagram--agentic {
-    grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 118px minmax(0, 1fr);
     grid-template-rows: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 10px 12px;
@@ -321,8 +321,11 @@ button {
     position: relative;
     z-index: 2;
     display: flex;
-    width: 100%;
-    min-height: 116px;
+    width: 108px;
+    height: 108px;
+    min-height: 108px;
+    align-self: center;
+    justify-self: center;
     grid-column: 2;
     grid-row: 1 / span 2;
     flex-direction: column;
@@ -330,7 +333,7 @@ button {
     justify-content: center;
     border: 1px solid #d9defb;
     border-radius: 14px;
-    padding: 12px 8px;
+    padding: 9px 6px;
     background: linear-gradient(155deg, #ffffff 0%, #f5f6ff 100%);
     text-align: center;
     box-shadow: 0 2px 8px rgba(79, 70, 229, 0.045);
@@ -364,7 +367,7 @@ button {
 .capability-diagram--servicenow {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 22px;
     padding: 18px;
 }
@@ -377,15 +380,15 @@ button {
     position: relative;
     z-index: 2;
     display: flex;
-    width: 126px;
-    min-height: 132px;
-    flex: 0 0 126px;
+    width: 104px;
+    min-height: 112px;
+    flex: 0 0 104px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     border: 1px solid #c7e9e4;
-    border-radius: 14px;
-    padding: 12px 8px;
+    border-radius: 13px;
+    padding: 10px 5px;
     background: linear-gradient(155deg, #ffffff 0%, #effaf8 100%);
     color: #0d9488;
     text-align: center;
@@ -393,26 +396,29 @@ button {
 }
 
 .capability-platform-hub strong {
-    margin-top: 7px;
+    margin-top: 6px;
     color: #25434a;
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 700;
+    white-space: nowrap;
 }
 .capability-platform-hub span {
     margin-top: 4px;
     color: #6d9b98;
     font-family: var(--font-geist-mono);
-    font-size: 7px;
+    font-size: 6px;
     font-weight: 650;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.055em;
+    white-space: nowrap;
 }
 
 .capability-platform-rows {
     position: relative;
     z-index: 2;
     display: flex;
-    width: min(100%, 310px);
-    flex: 1 1 auto;
+    width: 370px;
+    max-width: calc(100% - 126px);
+    flex: 0 1 370px;
     flex-direction: column;
     gap: 8px;
 }
@@ -713,9 +719,15 @@ button {
     }
 
     .capability-diagram--agentic {
-        grid-template-columns: minmax(0, 1fr) 122px minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) 108px minmax(0, 1fr);
         gap: 9px;
         padding: 13px;
+    }
+
+    .capability-agent-hub {
+        width: 100px;
+        height: 100px;
+        min-height: 100px;
     }
 
     .capability-agent-node {
@@ -724,12 +736,19 @@ button {
     }
 
     .capability-platform-hub {
-        width: 108px;
-        flex-basis: 108px;
+        width: 98px;
+        min-height: 108px;
+        flex-basis: 98px;
+    }
+
+    .capability-platform-rows {
+        width: 330px;
+        max-width: calc(100% - 118px);
+        flex-basis: 330px;
     }
 
     .capability-diagram--servicenow {
-        gap: 12px;
+        gap: 18px;
         padding: 13px;
     }
 
@@ -770,24 +789,31 @@ button {
         gap: 6px;
     }
 
+    .capability-agent-hub {
+        width: 88px;
+        height: 94px;
+        min-height: 94px;
+        padding-inline: 5px;
+    }
+
+    .capability-agent-hub-mark svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .capability-agent-hub strong {
+        font-size: 9px;
+    }
+
+    .capability-agent-hub > span {
+        font-size: 6px;
+    }
+
     .capability-agent-node {
         min-height: 36px;
         gap: 5px;
         padding-inline: 6px;
         font-size: 8px;
-    }
-
-    .capability-agent-hub {
-        min-height: 112px;
-        padding-inline: 5px;
-    }
-
-    .capability-agent-hub strong {
-        font-size: 10px;
-    }
-
-    .capability-agent-hub > span {
-        font-size: 7px;
     }
 
     .capability-diagram--servicenow {
@@ -796,17 +822,25 @@ button {
     }
 
     .capability-platform-hub {
-        width: 94px;
-        min-height: 126px;
-        flex-basis: 94px;
+        width: 88px;
+        min-height: 104px;
+        flex-basis: 88px;
+        padding-inline: 4px;
     }
 
     .capability-platform-hub strong {
-        font-size: 10px;
+        font-size: 9px;
     }
 
     .capability-platform-hub span {
-        font-size: 6px;
+        font-size: 5px;
+    }
+
+    .capability-platform-rows {
+        width: 290px;
+        max-width: calc(100% - 100px);
+        flex-basis: 290px;
+        gap: 7px;
     }
 
     .capability-platform-row {
@@ -840,6 +874,17 @@ button {
         gap: 5px;
     }
 
+    .capability-agent-hub {
+        width: 76px;
+        height: 88px;
+        min-height: 88px;
+        padding-inline: 3px;
+    }
+
+    .capability-agent-hub strong {
+        font-size: 8px;
+    }
+
     .capability-agent-node {
         max-width: 100%;
         min-height: 34px;
@@ -852,8 +897,45 @@ button {
         flex-basis: 5px;
     }
 
-    .capability-agent-hub {
-        min-height: 102px;
+    .capability-diagram--servicenow {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .capability-platform-hub {
+        width: 78px;
+        min-height: 96px;
+        flex-basis: 78px;
+        padding-inline: 3px;
+    }
+
+    .capability-platform-hub strong {
+        font-size: 8px;
+    }
+
+    .capability-platform-hub span {
+        font-size: 4.5px;
+    }
+
+    .capability-platform-rows {
+        width: 230px;
+        max-width: calc(100% - 86px);
+        flex-basis: 230px;
+        gap: 6px;
+    }
+
+    .capability-platform-row {
+        min-height: 34px;
+        gap: 6px;
+        padding-inline: 6px;
+    }
+
+    .capability-platform-row strong {
+        font-size: 8px;
+    }
+
+    .capability-platform-row > div > span {
+        font-size: 7px;
     }
 
     .capability-work-grid {

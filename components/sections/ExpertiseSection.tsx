@@ -70,8 +70,8 @@ function ServiceNowDiagram() {
 
             <div className="capability-platform-hub">
                 <Layers3 size={25} strokeWidth={1.6} />
-                <strong>SN Core</strong>
-                <span>PLATFORM FOUNDATION</span>
+                <strong>KLYR ServiceNow</strong>
+                <span>PLATFORM ENGINE</span>
             </div>
 
             <div className="capability-platform-rows">
