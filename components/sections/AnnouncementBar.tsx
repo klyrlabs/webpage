@@ -14,7 +14,7 @@ export default function AnnouncementBar() {
 
                     <a
                         href="#principal-engagement"
-                        className="inline-flex shrink-0 items-center rounded-full border border-white/80 bg-white/85 px-4 py-1.5 text-xs font-semibold text-[var(--foreground)] transition-colors hover:bg-white"
+                        className="inline-flex shrink-0 items-center rounded-full border border-white/80 bg-white/85 px-4 py-1.5 text-[13px] font-semibold text-[var(--foreground)] transition-colors hover:bg-white sm:text-sm"
                     >
                         Connect
                     </a>
