@@ -2403,3 +2403,40 @@ button {
         animation: none !important;
     }
 }
+
+/* Shared surface refinement: lighter outlines, no decorative card elevation. */
+.capability-feature-card,
+.capability-agent-node,
+.capability-agent-hub,
+.capability-work-card,
+.methodology-pathway,
+.contact-cta-panel {
+    box-shadow: none;
+}
+
+.capability-feature-card,
+.capability-agent-node,
+.capability-flow-item,
+.capability-work-card {
+    border-color: #edf0f4;
+}
+
+.capability-agent-hub {
+    border-color: #eceef6;
+}
+
+.capability-klyr-service--central {
+    border-color: #edf0f4;
+}
+
+.methodology-pathway {
+    border-color: #edf0f4;
+}
+
+.methodology-stage:not(:last-child)::after {
+    background: rgba(210, 218, 228, 0.4);
+}
+
+.methodology-output {
+    border-top-color: rgba(220, 226, 234, 0.45);
+}
