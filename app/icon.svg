@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="32" fill="#fff"/>
-  <circle cx="32" cy="32" r="30" fill="#111d30"/>
-  <path d="M32 2a30 30 0 0 1 0 60z" fill="#526171"/>
-  <path d="M24.3 22.2h5.2v8.1l7.1-8.1h6.1l-9.2 10.1 9.6 9.5h-6.8l-6.8-7v7h-5.2z" fill="#fff" transform="translate(32 32) scale(1.38) translate(-33.7 -32)"/>
+  <defs>
+    <mask id="k-cutout">
+      <rect width="64" height="64" fill="#fff"/>
+      <path fill="#000" d="M20 16h7v14.2L40.1 16h9L34.7 32l14.6 16h-9.1L27 34.1V48h-7z"/>
+    </mask>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="#fff" mask="url(#k-cutout)"/>
 </svg>
